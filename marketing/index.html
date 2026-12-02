@@ -263,10 +263,13 @@ body.lamps .lampglow{filter:drop-shadow(0 0 18px #F6C94A) drop-shadow(0 0 40px #
 .star{background:var(--green);color:var(--on-green);border-radius:var(--r);padding:28px;display:flex;flex-direction:column;justify-content:space-between;gap:20px}
 .star .num{font-family:var(--f-display);font-weight:700;font-size:clamp(4.5rem,11vw,7rem);color:var(--gold);line-height:1;font-variant-numeric:tabular-nums}
 .star .eyebrow{color:var(--gold)}
+.star .sig{font-family:var(--f-display);font-weight:800;font-size:clamp(2rem,4.6vw,2.9rem);line-height:1.1;margin-top:10px}
+body.lamps .star .sig{color:#1B2A1F}body.lamps .star .eyebrow{color:#7B2331}
 .minis{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px}
 .mini{border-bottom:2px solid var(--line);padding-bottom:14px}
 .mini .num{font-family:var(--f-display);font-weight:700;font-size:2.6rem;color:var(--green);font-variant-numeric:tabular-nums}
-@media (max-width:760px){.kpi{grid-template-columns:1fr}}
+.mini .num{font-size:2rem}
+@media (max-width:760px){.kpi{grid-template-columns:1fr}.mini .num{font-size:1.45rem;line-height:1.2}}
 
 /* closing */
 .closing{background:var(--green);color:var(--on-green);border-radius:28px;padding:clamp(28px,5vw,56px);display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,.9fr);gap:30px;align-items:center;margin-block:40px}
@@ -412,8 +415,7 @@ body.lamps .secret{display:block;animation:pop .6s cubic-bezier(.3,1.6,.5,1)}
 .rv{transition:transform .7s cubic-bezier(.2,.8,.2,1),opacity .7s}
 .rv.pre{transform:translateY(26px);opacity:.001}
 @media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}.rv.pre{transform:none;opacity:1}}
-</style>
-<style>
+</style><style>
 /* ===== Marketing Plan extras ===== */
 html{overflow-x:clip}
 .sky{overflow:hidden}
@@ -588,6 +590,10 @@ html{overflow-x:clip}
 .brow output{font-family:var(--f-display);font-weight:700;color:var(--green);text-align:right;font-variant-numeric:tabular-nums}
 .brow input{grid-column:1/3;width:100%;accent-color:var(--rose);height:28px}
 .brow small{grid-column:1/3;color:var(--ink-soft);font-size:.82rem;margin-top:-4px}
+.brow .pl{grid-column:1/3;font-size:.86rem;color:var(--ink-soft);display:flex;justify-content:space-between;margin-top:2px}
+.brow .pl em{font-style:normal;font-weight:800;color:var(--ink)}
+.brow .ptag{font-family:var(--f-body);font-size:.7rem;font-weight:800;letter-spacing:.06em;text-transform:uppercase;background:var(--gold);color:#2A2118;border-radius:99px;padding:2px 8px;margin-left:6px;vertical-align:middle}
+body.lamps .brow .pl em{color:#FFF6E0}
 .btotal{position:sticky;top:90px;background:var(--green);color:var(--on-green);border-radius:var(--r);padding:24px;text-align:center}
 .btotal .eyebrow{color:var(--gold)}
 .btotal b{display:block;font-family:var(--f-display);font-weight:700;font-size:clamp(2.4rem,5vw,3.2rem);line-height:1.05;color:var(--gold);margin-top:8px;font-variant-numeric:tabular-nums}
@@ -631,7 +637,7 @@ html{overflow-x:clip}
 <header class="hero">
   <div class="side">
     <p class="hand" style="color:var(--green)">Digital<br>Marketing Plan</p>
-    <p class="tiny">Rencana konten, KOL, hari launch, sampai 90 hari pertama. Semua ujungnya satu: orang beli bundle.</p>
+    <p class="tiny">Rencana konten, KOL, soft launch, sampai 90 hari pertama. Fokusnya: Lil Prince dikenal, disukai, diobrolin.</p>
     <p class="secret">Lampunya udah nyala. Ada 5 lampu kecil ngumpet di sepanjang rencana ini. Ketemu semua, ada kode rahasia.</p>
     <p class="credit">SHIRA MEDIA<br>× LIL PRINCE</p>
   </div>
@@ -640,10 +646,10 @@ html{overflow-x:clip}
     <img class="twinkle" src="img/star.webp" alt="" style="right:8%;top:4%;animation-delay:.9s;width:26px">
     <img class="twinkle" src="img/star.webp" alt="" style="right:2%;top:58%;animation-delay:1.6s;width:22px">
     <img class="prince" src="img/prince_fly.webp" alt="Ilustrasi Lil Prince terbang dengan syal kuning" width="760" height="600">
-    <h1>THE FIRST LANDING</h1>
-    <p class="tag">Mendarat Sabtu, 12 Desember 2026</p>
+    <h1>MENUJU SOFT LAUNCH</h1>
+    <p class="tag">Fokus: dikenal, disukai, diobrolin</p>
     <div class="cdown" id="cdown" aria-live="off"><div><b id="cdD">0</b><small>hari</small></div><div><b id="cdH">0</b><small>jam</small></div><div><b id="cdM">0</b><small>menit</small></div><div><b id="cdS">0</b><small>detik</small></div></div>
-    <p class="hand cd-note" id="cdNote">menuju pintu kayu dibuka jam 12.00</p>
+    <p class="hand cd-note" id="cdNote">tanggal soft launch dikonfirmasi, hitung mundurnya nyala begitu fix</p>
   </div>
   <div class="vert">A LITTLE WONDER IN EVERY BITE <i></i></div>
 </header>
@@ -654,20 +660,20 @@ html{overflow-x:clip}
   <h2>Intinya gini, guys</h2>
   <p class="lead">Rencana ini punya tiga babak. Klik tiap lingkaran.</p>
   <div class="trio swipe">
-    <button class="orb" aria-pressed="true" data-more="1-11 Desember: aktivasi akun, nabung konten, foto produk, terus seeding KOL dan media.">
+    <button class="orb" aria-pressed="true" data-more="H-11 sampai H-1: aktivasi akun, nabung konten, foto produk, terus seeding KOL dan media.">
       <span class="ring"><svg viewBox="0 0 230 170" aria-hidden="true"><path class="doodle" d="M115 12c58-2 104 26 102 70-2 46-52 76-108 74C52 154 10 124 12 82 14 40 60 14 118 10"/></svg><span class="big">11</span></span>
       <h3>hari siap-siap</h3><p class="more"></p>
     </button>
-    <button class="orb" aria-pressed="false" data-more="The First Landing, Sabtu 12 Des. Pintu dibuka jam 12, puncaknya Lamplighter Hour perdana jam 17.30.">
+    <button class="orb" aria-pressed="false" data-more="Soft launch, tanggalnya dikonfirmasi. Promo kecil-kecilan, puncaknya Lamplighter Hour perdana jam 17.30.">
       <span class="ring"><svg viewBox="0 0 230 170" aria-hidden="true"><path class="doodle gold" d="M115 12c58-2 104 26 102 70-2 46-52 76-108 74C52 154 10 124 12 82 14 40 60 14 118 10"/></svg><span class="big">1</span></span>
-      <h3>hari mendarat</h3><p class="more"></p>
+      <h3>hari soft launch</h3><p class="more"></p>
     </button>
-    <button class="orb" aria-pressed="false" data-more="Ritme konten, iklan mulai minggu ke-2, dan Asteroid Landing Day tiap bulan sampai Maret 2027.">
+    <button class="orb" aria-pressed="false" data-more="Ritme konten, iklan mulai minggu ke-2, dan Asteroid Landing Day tiap bulan.">
       <span class="ring"><svg viewBox="0 0 230 170" aria-hidden="true"><path class="doodle" d="M115 12c58-2 104 26 102 70-2 46-52 76-108 74C52 154 10 124 12 82 14 40 60 14 118 10"/></svg><span class="big">90</span></span>
       <h3>hari tumbuh</h3><p class="more"></p>
     </button>
   </div>
-  <p class="motto">North star: berapa persen transaksi yang berisi buku atau merch.</p>
+  <p class="motto">Fokus kita: dikenal dulu, disukai, terus diobrolin orang.</p>
 </section>
 
 <!-- PLANET 01 -->
@@ -682,23 +688,23 @@ html{overflow-x:clip}
 </section>
 
 <section class="rv">
-  <h2>Target 30 hari pertama</h2>
-  <p class="lead">12 Des 2026 sampai 10 Jan 2027. Angka masih usulan, kita sesuaiin setelah minggu pertama.</p>
+  <h2>Patokan 30 hari pertama</h2>
+  <p class="lead">Dihitung 30 hari sejak soft launch. Patokan, bukan janji: dievaluasi tiap minggu dan boleh digeser.</p>
   <div class="goals swipe">
-    <div class="goal"><img src="img/s_plane.webp" alt=""><p class="eyebrow">Dikenal</p><p class="num" data-count="300" data-suf="rb">300rb</p><b>reach IG + TikTok</b><small>15 KOL posting · 5 liputan media lokal</small></div>
-    <div class="goal hot"><img src="img/s_hat.webp" alt=""><p class="eyebrow">Dateng & beli</p><p class="num">25-30%</p><b>transaksi berisi bundle</b><small>80-120 transaksi/hari pas akhir pekan</small></div>
-    <div class="goal"><img src="img/s_rose.webp" alt=""><p class="eyebrow">Balik & ngoleksi</p><p class="num" data-count="1000" data-sep="1">1.000</p><b>paspor dibagiin</b><small>1.500 scan QR · 150 merch via QRIS</small></div>
+    <div class="goal"><img src="img/s_plane.webp" alt=""><p class="eyebrow">Dikenal</p><p class="num">50-80rb</p><b>reach IG + TikTok</b><small>500-1.000 follower baru</small></div>
+    <div class="goal hot"><img src="img/s_hat.webp" alt=""><p class="eyebrow">Disukai</p><p class="num">4-6%</p><b>engagement rate</b><small>30-50 posting UGC & tag</small></div>
+    <div class="goal"><img src="img/s_rose.webp" alt=""><p class="eyebrow">Dateng & ngoleksi</p><p class="num">10-15%</p><b>transaksi berisi bundle</b><small>200-300 paspor · 30-50 transaksi/hari akhir pekan</small></div>
   </div>
   <div class="sim">
     <div>
       <p class="eyebrow">Coba geser</p>
       <h3>Satu Sabtu di Lil Prince</h3>
-      <label for="sT">Transaksi sehari: <span id="sTv">100</span></label>
-      <input type="range" id="sT" min="40" max="160" step="5" value="100">
-      <label for="sA">Yang ambil bundle: <span id="sAv">28%</span></label>
-      <input type="range" id="sA" min="0" max="60" step="1" value="28">
+      <label for="sT">Transaksi sehari: <span id="sTv">40</span></label>
+      <input type="range" id="sT" min="10" max="80" step="5" value="40">
+      <label for="sA">Yang ambil bundle: <span id="sAv">12%</span></label>
+      <input type="range" id="sA" min="0" max="30" step="1" value="12">
     </div>
-    <div class="out"><small>bundle terjual hari itu</small><b id="sOut">28</b><small id="sMsg">pas target ✦</small><div class="meter"><i id="sBar"></i></div></div>
+    <div class="out"><small>bundle terjual hari itu</small><b id="sOut">5</b><small id="sMsg">pas patokan ✦</small><div class="meter"><i id="sBar"></i></div></div>
   </div>
 </section>
 
@@ -726,8 +732,8 @@ html{overflow-x:clip}
 
 <section class="rv">
   <button class="hl" style="left:1%;top:30px" aria-label="Lampu tersembunyi, klik buat nyalain"><img src="img/lamp.webp" alt=""></button>
-  <h2>Tabungan konten sebelum launch</h2>
-  <p class="lead">Minimal segini sebelum 12 Desember, biar akun gak kosong pas lagi rame. Pakai tombolnya buat ngitung yang udah jadi (kesimpen di browser kamu).</p>
+  <h2>Tabungan konten sebelum soft launch</h2>
+  <p class="lead">Minimal segini sebelum soft launch, biar akun gak kosong pas lagi rame. Pakai tombolnya buat ngitung yang udah jadi (kesimpen di browser kamu).</p>
   <div class="bank" id="bank"></div>
   <div class="letter"><div><p class="eyebrow">Contoh Letters from B-612</p><p class="q">“Di planetku, matahari terbenam 44 kali sehari. Di sini cukup sekali, tapi ada burger.”</p></div><img src="img/lamp.webp" alt="" class="lampglow"></div>
 </section>
@@ -738,8 +744,8 @@ html{overflow-x:clip}
   <div>
     <svg width="150" height="60" viewBox="0 0 150 60" aria-hidden="true"><path class="doodle" d="M4 46c20 2 30-8 26-22S14 8 12 22s16 26 34 20 22-26 14-34-22 4-12 22 30 18 44 6 14-28 4-30-14 12 0 28 20 10 30 4"/></svg>
     <div class="partno"><small>Planet</small><span>02</span></div>
-    <h2 style="margin-top:12px">Menuju Pendaratan</h2>
-    <p class="lead">1-11 Desember: siapin aset, bikin penasaran, terus undang KOL dan media.</p>
+    <h2 style="margin-top:12px">Menuju Soft Launch</h2>
+    <p class="lead">H-11 sampai H-1 (dihitung mundur dari Hari H): siapin aset, bikin penasaran, terus undang KOL dan media.</p>
     <div class="block"></div>
   </div>
 </section>
@@ -747,11 +753,11 @@ html{overflow-x:clip}
 <section class="rv">
   <h2>11 hari, 3 fase</h2>
   <div class="phases">
-    <div class="phase"><p class="when">1-4 Des</p><b>Siapin aset</b><p>Akun & Google Business, QRIS + landing page, cetak paspor & Wonder Note, foto + video produk.</p></div>
-    <div class="phase"><p class="when">5-8 Des</p><b>Bikin penasaran</b><p>9 posting grid puzzle, Letters from B-612, kuis Hat or Elephant?, umumin tanggal + menu.</p></div>
-    <div class="phase"><p class="when">9-11 Des</p><b>Undang & seeding</b><p>Kirim seeding kit, soft opening 10 Des, perbaikan, countdown, brief kru.</p></div>
+    <div class="phase"><p class="when">H-11 s/d H-8</p><b>Siapin aset</b><p>Akun & Google Business, QRIS + landing page, cetak paspor & Wonder Note, foto + video produk.</p></div>
+    <div class="phase"><p class="when">H-7 s/d H-4</p><b>Bikin penasaran</b><p>9 posting grid puzzle, Letters from B-612, kuis Hat or Elephant?, umumin tanggal + menu.</p></div>
+    <div class="phase"><p class="when">H-3 s/d H-1</p><b>Undang & seeding</b><p>Kirim seeding kit, uji coba tertutup H-2, perbaikan, countdown, brief kru.</p></div>
   </div>
-  <p class="lead" style="margin-top:28px">Klik tanggalnya buat lihat tugas hari itu. Centang kalau udah beres.</p>
+  <p class="lead" style="margin-top:28px">Klik harinya buat lihat tugasnya. Centang kalau udah beres.</p>
   <div class="cal" id="cal"></div>
   <div class="dpanel" id="dpanel" aria-live="polite"></div>
 </section>
@@ -786,17 +792,17 @@ html{overflow-x:clip}
   <div class="pimg" style="background:var(--green);display:grid;place-items:center;padding:30px"><img src="img/stamp.webp" alt="Stiker perangko Lil Prince terbang" style="height:auto;object-fit:contain;transform:rotate(-4deg)"></div>
   <div>
     <div class="partno"><small>Planet</small><span>03</span></div>
-    <h2 style="margin-top:12px">Hari H & Sesudahnya</h2>
-    <p class="lead">The First Landing, ritme mingguan, iklan, funnel QRIS, roadmap, dan duitnya.</p>
+    <h2 style="margin-top:12px">Soft Launch & Sesudahnya</h2>
+    <p class="lead">Ide promo soft launch, ritme mingguan, iklan, funnel QRIS, roadmap, dan duitnya.</p>
     <div class="block" style="background:var(--green-2)"></div>
   </div>
 </section>
 
 <section class="rv">
-  <h2>The First Landing: Sabtu 12 Des</h2>
-  <p class="lead">Ikutin Lil Prince sepanjang hari launch. Klik jamnya atau pakai panah.</p>
+  <h2>Ide promo soft launch</h2>
+  <p class="lead">Enam ide, pilih 2-3 yang paling siap. Ikutin Lil Prince, klik nomornya atau pakai panah.</p>
   <div class="journey">
-    <svg class="jsvg" id="jsvg" viewBox="0 0 1000 230" role="img" aria-label="Rundown hari launch dari jam 10 pagi sampai jam 9 malam">
+    <svg class="jsvg" id="jsvg" viewBox="0 0 1000 230" role="img" aria-label="Enam ide promo soft launch">
       <path id="jpath" d="" fill="none" stroke="var(--green)" stroke-width="4" stroke-dasharray="10 12" stroke-linecap="round"/>
       <g id="jstops"></g>
       <image id="jprince" href="img/s_prince.webp" width="70" height="80" x="0" y="0"/>
@@ -807,7 +813,7 @@ html{overflow-x:clip}
       <button id="jnext" aria-label="Jam berikutnya">→</button>
     </div>
   </div>
-  <div class="launchoffer"><img src="img/stamp.webp" alt=""><p><b>Promo launch 12-14 Des:</b> bundle Story & Keepsake harga launch, plus cap paspor ganda tiap bundle.</p></div>
+  <div class="launchoffer"><img src="img/stamp.webp" alt=""><p><b>Tanggal & jam nyusul</b> begitu soft launch fix. Lamplighter Hour perdana tetap jadi momen Reels hero-nya.</p></div>
 </section>
 
 <section class="rv">
@@ -852,25 +858,25 @@ html{overflow-x:clip}
   <h2>Roadmap 90 hari</h2>
   <p class="lead">Fase baru jalan setelah gerbangnya kebuka. Coba buka gerbangnya satu-satu.</p>
   <div class="road" id="road">
-    <div class="ph open"><p class="when">1-4 Des</p><b>Siapin</b><ul><li>Akun IG, TikTok, Google</li><li>QRIS + landing page</li><li>Cetak merch & paspor</li><li>Foto & video produk</li></ul></div>
-    <div class="ph"><p class="when">5-11 Des</p><b>Bikin penasaran</b><ul><li>Teaser grid, B-612</li><li>Kuis Hat or Elephant?</li><li>Seeding KOL & media</li><li>Soft opening 10 Des</li></ul></div>
-    <div class="ph"><p class="when">12 Des - 10 Jan</p><b>Launch</b><ul><li>The First Landing</li><li>Lamplighter Hour</li><li>Iklan mulai minggu 2</li><li>Kado Natal-Tahun Baru</li></ul></div>
-    <div class="ph"><p class="when">Jan - Mar 2027</p><b>Tumbuh</b><ul><li>Asteroid Landing Day</li><li>Skala iklan pemenang</li><li>Buka marketplace</li><li>Evaluasi rekrut tetap</li></ul></div>
+    <div class="ph open"><p class="when">H-11 s/d H-8</p><b>Siapin</b><ul><li>Akun IG, TikTok, Google</li><li>QRIS + landing page</li><li>Cetak merch & paspor</li><li>Foto & video produk</li></ul></div>
+    <div class="ph"><p class="when">H-7 s/d H-1</p><b>Bikin penasaran</b><ul><li>Teaser grid, B-612</li><li>Kuis Hat or Elephant?</li><li>Seeding KOL & media</li><li>Uji coba tertutup H-2</li></ul></div>
+    <div class="ph"><p class="when">Hari H + 30 hari</p><b>Soft launch</b><ul><li>Promo soft launch</li><li>Lamplighter Hour</li><li>Iklan mulai minggu 2</li><li>Momen musiman</li></ul></div>
+    <div class="ph"><p class="when">Bulan 2-3</p><b>Tumbuh</b><ul><li>Asteroid Landing Day</li><li>Skala iklan pemenang</li><li>Buka marketplace</li><li>Evaluasi rekrut tetap</li></ul></div>
   </div>
   <div class="gates">
     <button class="gate" data-g="0" aria-pressed="false"><i></i><span><b>Aset siap</b><small>merch & QRIS jalan</small></span></button>
-    <button class="gate" data-g="1" aria-pressed="false"><i></i><span><b>Soft opening lancar</b><small>alur kasir-paspor teruji</small></span></button>
-    <button class="gate" data-g="2" aria-pressed="false"><i></i><span><b>Bundle 25%+</b><small>stabil 4 minggu, lalu tambah iklan & buka marketplace</small></span></button>
+    <button class="gate" data-g="1" aria-pressed="false"><i></i><span><b>Uji coba lancar</b><small>alur kasir-paspor teruji</small></span></button>
+    <button class="gate" data-g="2" aria-pressed="false"><i></i><span><b>Bundle naik</b><small>stabil 4 minggu, lalu tambah iklan & buka marketplace</small></span></button>
   </div>
 </section>
 
 <section id="budget" class="rv">
   <button class="hl" style="right:3%;top:60px" aria-label="Lampu tersembunyi, klik buat nyalain"><img src="img/lamp.webp" alt=""></button>
   <h2>Kira-kira butuh berapa?</h2>
-  <p class="lead">Perkiraan kasar Desember, dari kisaran umum freelance dan KOL mikro di Jogja. Geser tiap pos sesuai penawaran yang masuk, totalnya ikut berubah.</p>
+  <p class="lead">Perkiraan kasar bulan pertama, dari kisaran umum freelance dan KOL mikro di Jogja. Designer dan foto/video/edit dihitung per proyek: geser harga per proyek dan jumlah proyeknya. Totalnya ikut berubah.</p>
   <div class="budget">
     <div id="brows"></div>
-    <div class="btotal"><p class="eyebrow">Total Desember</p><b id="bTot">Rp0</b><div class="rng"><i id="bDot"></i></div><div class="ends"><span>18 jt</span><span>31,5 jt</span></div><p id="bMsg" style="margin-top:10px"></p><button id="bReset">Balikin ke tengah</button></div>
+    <div class="btotal"><p class="eyebrow">Total bulan pertama</p><b id="bTot">Rp0</b><div class="rng"><i id="bDot"></i></div><div class="ends"><span>14,5 jt</span><span>39 jt</span></div><p id="bMsg" style="margin-top:10px"></p><button id="bReset">Balikin ke awal</button></div>
   </div>
 </section>
 
@@ -889,7 +895,7 @@ html{overflow-x:clip}
 <div class="closing rv" style="position:relative">
   <button class="hl" style="right:20px;top:20px" aria-label="Lampu tersembunyi, klik buat nyalain"><img src="img/lamp.webp" alt=""></button>
   <div>
-    <h2>Sabuk pengaman dipasang. Kita mendarat 12 Desember.</h2>
+    <h2>Sabuk pengaman dipasang. Tinggal nunggu tanggalnya.</h2>
     <p class="eyebrow">PR minggu ini</p>
     <ul class="todo" id="todo">
       <li><label><input type="checkbox" id="m1"><span>Kunci handle IG/TikTok + Google Business</span></label></li>
@@ -904,7 +910,7 @@ html{overflow-x:clip}
 </main>
 <footer>Lil Prince Burger · Digital Marketing Plan · Desember 2026</footer>
 <nav class="tabbar" aria-label="Navigasi cepat"><a href="#intinya"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3l2.2 5.6L20 9.3l-4.4 3.9 1.3 5.8L12 16l-4.9 3 1.3-5.8L4 9.3l5.8-.7z"/></svg><span>Intinya</span></a><a href="#tujuan"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="6"/><path d="M3 15c3-1 15-6 18-8"/></svg><span>Planet 01</span></a><a href="#menuju"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="5" width="16" height="15" rx="2"/><path d="M4 10h16M9 3v4M15 3v4"/></svg><span>Planet 02</span></a><a href="#hari-h"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 18h6M10 21h4M12 3a6 6 0 0 0-3.5 10.9c.6.5 1 1.2 1 2V16h5v-.1c0-.8.4-1.5 1-2A6 6 0 0 0 12 3z"/></svg><span>Planet 03</span></a><a href="#budget"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="6" width="18" height="13" rx="2"/><path d="M3 10h18M16 15h2"/></svg><span>Budget</span></a></nav>
-<div class="reward" id="reward" role="dialog" aria-modal="true" aria-labelledby="rwT"><div class="box"><img src="img/lamp.webp" alt=""><h3 id="rwT">Siap mendarat, Lamplighter!</h3><p>Lima lampu udah nyala sepanjang rencana ini. Pas launch nanti, lampu taman juga dinyalain satu-satu jam 17.30.</p><span class="code">KODE: FIRST-LANDING</span><p style="font-size:.9rem;opacity:.8">Ide promo: kode ini bisa jadi cap paspor ganda buat 100 tamu pertama.</p><button id="rwClose">Sip, lanjut</button></div></div>
+<div class="reward" id="reward" role="dialog" aria-modal="true" aria-labelledby="rwT"><div class="box"><img src="img/lamp.webp" alt=""><h3 id="rwT">Siap mendarat, Lamplighter!</h3><p>Lima lampu udah nyala sepanjang rencana ini. Pas soft launch nanti, lampu taman juga dinyalain satu-satu jam 17.30.</p><span class="code">KODE: TAMU-PERTAMA</span><p style="font-size:.9rem;opacity:.8">Ide promo: kode ini bisa jadi cap paspor ganda buat tamu pertama soft launch.</p><button id="rwClose">Sip, lanjut</button></div></div>
 <div class="toast" id="toast" role="status"></div>
 
 <script>
@@ -928,9 +934,9 @@ html{overflow-x:clip}
   const lb=$('#lampBtn');
   lb.addEventListener('click',()=>{const on=document.body.classList.toggle('lamps');lb.setAttribute('aria-pressed',on);$('#lampTxt').textContent=on?'Matiin lampu':'Nyalain lampu';buzz();burst(lb);if(on)toast('Lamplighter Hour dimulai ✦')});
 
-  // launch countdown (12 Des 2026, 12.00 WIB)
-  const T0=new Date('2026-12-12T12:00:00+07:00').getTime();
-  const cdt=()=>{let d=T0-Date.now();if(d<=0){$('#cdown').style.display='none';$('#cdNote').textContent=d>-86400000?'Hari ini kita mendarat! ✦':'Kita udah mendarat ✦';return}
+  // soft launch countdown (tanggal belum fix)
+  const T0=null; // isi tanggal soft launch di sini begitu fix, contoh: new Date('2026-12-12T12:00:00+07:00').getTime()
+  const cdt=()=>{if(!T0){$('#cdown').style.display='none';return}let d=T0-Date.now();if(d<=0){$('#cdown').style.display='none';$('#cdNote').textContent=d>-86400000?'Hari ini soft launch! ✦':'Soft launch udah jalan ✦';return}
     const D=Math.floor(d/864e5),H=Math.floor(d%864e5/36e5),M=Math.floor(d%36e5/6e4),S=Math.floor(d%6e4/1e3);
     $('#cdD').textContent=D;$('#cdH').textContent=H;$('#cdM').textContent=M;$('#cdS').textContent=S};
   cdt();setInterval(cdt,1000);
@@ -943,8 +949,8 @@ html{overflow-x:clip}
   // bundle simulator
   const sT=$('#sT'),sA=$('#sA');
   const sim=()=>{const t=+sT.value,a=+sA.value,b=Math.round(t*a/100);$('#sTv').textContent=t;$('#sAv').textContent=a+'%';$('#sOut').textContent=b;
-    $('#sBar').style.width=Math.min(100,a/40*100)+'%';
-    $('#sMsg').textContent=a>=30?'di atas target, mantap ✦':a>=25?'pas target ✦':a>=15?'masih kurang, sorot bundle Story di kasir':'burger doang nih, bundle-nya belum kelihatan'};
+    $('#sBar').style.width=Math.min(100,a/20*100)+'%';
+    $('#sMsg').textContent=a>15?'di atas patokan, mantap ✦':a>=10?'pas patokan ✦':a>=5?'masih kurang, sorot bundle Story di kasir':'burger doang nih, bundle-nya belum kelihatan'};
   [sT,sA].forEach(i=>i.addEventListener('input',sim));sim();
 
   // channels
@@ -986,35 +992,35 @@ html{overflow-x:clip}
 
   // calendar
   const CD=[
-    [1,'Sel','Fondasi','Finalisasi brand blueprint, daftar handle IG/TikTok, bikin Google Business Profile & WhatsApp Business.','Owner, content creator',0],
-    [2,'Rab','Fondasi','Cek stok & cetak merch, siapin QRIS dan landing page merch, cetak paspor & Wonder Note.','Owner, designer (freelance)',0],
-    [3,'Kam','Produksi','Foto produk: 4 menu inti + 5 bundle, flat lay bareng buku dan merch.','Fotografer (freelance)',0],
-    [4,'Jum','Produksi','Shooting video: kios, taman, lampu dinyalain, treehouse, deck. Rekam stok 20 video.','Content creator',0],
-    [5,'Sab','Teaser','Aktivasi akun: 9 posting grid awal (puzzle feed), bio + link landing page. Mulai Letters from B-612 #1.','Content creator, copywriter',1],
-    [6,'Min','Teaser','Story kuis Hat or Elephant?; Shira posting kolaborasi pertama.','Content creator, admin Shira',1],
-    [7,'Sen','Teaser','Letters from B-612 #2; One Asteroid, One Story #1 (patung Pangeran Kecil).','Content creator',1],
-    [8,'Sel','Teaser','Umumin tanggal launch + reveal menu & bundle; buka pendaftaran “Tamu Pertama” lewat WhatsApp.','Copywriter',1],
-    [9,'Rab','Seeding','Kirim undangan + seeding kit ke KOL dan media.','KOL specialist (freelance)',2],
-    [10,'Kam','Soft opening','Soft opening tertutup: KOL mikro, media, teman Shira. Uji alur kasir-QRIS-paspor.','Seluruh tim',2],
-    [11,'Jum','Final','Perbaikan dari soft opening, countdown Story, jadwalin posting launch, brief kru.','Owner, content creator',2],
-    [12,'Sab','MENDARAT','The First Landing! Pintu dibuka jam 12.00. Lihat rundown di Planet 03.','Semua',3]];
-  const now=new Date(),todayD=(now.getFullYear()===2026&&now.getMonth()===11)?now.getDate():0;
-  $('#cal').innerHTML=CD.map((d,i)=>`<button class="day${d[5]===3?' launch':''}" data-ph="${d[5]}" data-i="${i}" aria-pressed="false" aria-label="${d[1]} ${d[0]} Desember, ${d[2]}">${d[0]===todayD?'<span class="today">hari ini</span>':''}<small>${d[1]}</small><b>${d[0]}</b><small>${d[2]}</small></button>`).join('');
-  let di=Math.max(0,Math.min(11,(todayD||1)-1));
+    ['H-11','hari','Fondasi','Finalisasi brand blueprint, daftar handle IG/TikTok, bikin Google Business Profile & WhatsApp Business.','Owner, content creator',0],
+    ['H-10','hari','Fondasi','Cek stok & cetak merch, siapin QRIS dan landing page merch, cetak paspor & Wonder Note.','Owner, designer (freelance)',0],
+    ['H-9','hari','Produksi','Foto produk: 4 menu inti + 5 bundle, flat lay bareng buku dan merch.','Foto/videografer (freelance)',0],
+    ['H-8','hari','Produksi','Shooting video: kios, taman, lampu dinyalain, treehouse, deck. Rekam stok 20 video.','Content creator',0],
+    ['H-7','hari','Teaser','Aktivasi akun: 9 posting grid awal (puzzle feed), bio + link landing page. Mulai Letters from B-612 #1.','Content creator, copywriter',1],
+    ['H-6','hari','Teaser','Story kuis Hat or Elephant?; Shira posting kolaborasi pertama.','Content creator, admin Shira',1],
+    ['H-5','hari','Teaser','Letters from B-612 #2; One Asteroid, One Story #1 (patung Pangeran Kecil).','Content creator',1],
+    ['H-4','hari','Teaser','Umumin tanggal soft launch + reveal menu & bundle; buka pendaftaran “Tamu Pertama” lewat WhatsApp.','Copywriter',1],
+    ['H-3','hari','Seeding','Kirim undangan + seeding kit ke KOL dan media.','KOL specialist (freelance)',2],
+    ['H-2','hari','Uji coba','Uji coba tertutup: KOL mikro, media, teman Shira. Tes alur kasir-QRIS-paspor.','Seluruh tim',2],
+    ['H-1','hari','Final','Perbaikan dari uji coba, countdown Story, jadwalin posting soft launch, brief kru.','Owner, content creator',2],
+    ['H','hari','SOFT LAUNCH','Soft launch! Tanggal dikonfirmasi. Pilih ide promonya di Planet 03.','Semua',3]];
+  const todayD=0;
+  $('#cal').innerHTML=CD.map((d,i)=>`<button class="day${d[5]===3?' launch':''}" data-ph="${d[5]}" data-i="${i}" aria-pressed="false" aria-label="${d[0]}, ${d[2]}">${d[0]===todayD?'<span class="today">hari ini</span>':''}<small>${d[1]}</small><b>${d[0]}</b><small>${d[2]}</small></button>`).join('');
+  let di=0;
   const doneK=i=>'lpm-day-'+CD[i][0];
   const markDone=()=>$$('.day').forEach((b,i)=>b.classList.toggle('done',store.get(doneK(i))==='1'));
   const showD=i=>{di=(i+CD.length)%CD.length;const d=CD[di];$$('.day').forEach(b=>b.setAttribute('aria-pressed',+b.dataset.i===di));
-    $('#dpanel').innerHTML=`<div><p class="eyebrow">${d[1]}, ${d[0]} Desember · ${d[2]}</p><h3 style="margin-top:4px">${d[3]}</h3><p class="pic">PIC: ${d[4]}</p></div>`+(d[5]===3?'':`<label><input type="checkbox" id="dDone" ${store.get(doneK(di))==='1'?'checked':''}>Beres</label>`);
+    $('#dpanel').innerHTML=`<div><p class="eyebrow">${d[0]==="H"?"Hari H":d[0]} · ${d[2]}</p><h3 style="margin-top:4px">${d[3]}</h3><p class="pic">PIC: ${d[4]}</p></div>`+(d[5]===3?'':`<label><input type="checkbox" id="dDone" ${store.get(doneK(di))==='1'?'checked':''}>Beres</label>`);
     const cb=$('#dDone');if(cb)cb.addEventListener('change',()=>{store.set(doneK(di),cb.checked?'1':'0');markDone();if(cb.checked){burst(cb,8);buzz()}})};
   $$('.day').forEach(b=>b.addEventListener('click',()=>{showD(+b.dataset.i);buzz();if(+b.dataset.i===11)burst(b,14)}));
   markDone();showD(di);swipe($('#dpanel'),d=>showD(di+d));
 
   // KOL flip cards
-  const KO=[['5-6','Kuliner Jogja','Food reviewer lokal 10-100rb followers','Undangan soft opening 10 Des + bundle gratis','Review burger + tunjukin bundle Story & Wonder Note'],
-    ['4-5','Bookstagram / BookTok','Pembaca, kolektor buku, penggemar novel','Seeding kit dikirim 9 Des + undangan','Bite & Book, unboxing, tour treehouse'],
+  const KO=[['5-6','Kuliner Jogja','Food reviewer lokal 10-100rb followers','Undangan uji coba tertutup (H-2) + bundle gratis','Review burger + tunjukin bundle Story & Wonder Note'],
+    ['4-5','Bookstagram / BookTok','Pembaca, kolektor buku, penggemar novel','Seeding kit dikirim H-3 + undangan','Bite & Book, unboxing, tour treehouse'],
     ['3-4','Lifestyle & aesthetic','Konten kafe estetik, sunset, outfit','Undangan + slot deck pas senja','Lamplighter Hour, taman, deck atas'],
     ['2','Keluarga / parenting','Ortu konten keluarga Jogja','Undangan akhir pekan pertama','Paket keluarga, taman buat anak'],
-    ['5','Media','Portal kuliner & gaya hidup Jogja, komunitas buku, radio lokal','Press kit + undangan soft opening','Cerita Shira, konsep storybook burger bar']];
+    ['5','Media','Portal kuliner & gaya hidup Jogja, komunitas buku, radio lokal','Press kit + undangan uji coba tertutup','Cerita Shira, konsep storybook burger bar']];
   $('#kols').innerHTML=KO.map(k=>`<button class="vcard" aria-pressed="false"><span class="face front"><span class="cnt">${k[0]}</span><h3>${k[1]}</h3><small style="color:var(--ink-soft)">${k[2]}</small><span class="tap">tap buat balik ↻</span></span><span class="face back"><h3>${k[1]}</h3><span><b>Mekanisme:</b> ${k[3]}</span><span><b>Brief:</b> ${k[4]}</span></span></button>`).join('');
   $$('.vcard').forEach(c=>c.addEventListener('click',()=>{c.setAttribute('aria-pressed',c.getAttribute('aria-pressed')!=='true');buzz()}));
 
@@ -1024,8 +1030,8 @@ html{overflow-x:clip}
     $$('#kitems li').forEach((li,i)=>{clearTimeout(li._t);if(on)li._t=setTimeout(()=>{li.classList.add('in');if(!reduceM)burst(li,4)},reduceM?0:i*180);else li.classList.remove('in')});buzz()});
 
   // rundown journey
-  const J=[['10.00','Briefing kru','Cek stok, QRIS, paspor, Wonder Note. Rekam behind the scene persiapan.'],['12.00','Pintu dibuka','100 pembeli pertama dapet paspor cap “First Landing” + sticker. Rekam antrean dan pintu kayu dibuka.'],['12-16','KOL gelombang kedua','KOL dateng bertahap, live Story dari akun brand. Rekam review & unboxing.'],['15.00','Dongeng di taman','Sesi baca singkat buat anak bareng Shira. Rekam keluarga di taman.'],['16.00','Promo sore','Nyambung ke Lamplighter Hour. Rekam golden hour di sawah.'],['17.30','Lamplighter Hour perdana','Lampu taman dinyalain bareng, pengunjung nulis postcard “for your rose”. Ini Reels hero-nya.'],['18-21','Malam di deck','Slot deck atas buat pemenang kuis & KOL terpilih. Rekam deck pas lampu nyala.'],['21.00','Tutup','Rekap penjualan & bundle hari pertama. Story ucapan terima kasih.']];
-  const JS=['Briefing','Buka!','KOL dateng','Dongeng','Promo sore','Lamplighter','Deck malam','Tutup'];
+  const J=[['01','Cap Tamu Pertama','Pembeli pertama dapet cap paspor edisi soft launch + sticker. Rekam antrean dan pintu kayu dibuka.'],['02','Bundle harga soft launch','Story & Keepsake harga spesial 3 hari pertama, plus cap paspor ganda tiap bundle.'],['03','Lamplighter Hour perdana','Lampu taman dinyalain bareng jam 17.30, tamu nulis postcard “for your rose”. Ini Reels hero-nya.'],['04','Dongeng di taman','Sesi baca singkat buat anak bareng Shira. Rekam keluarga di taman.'],['05','Kuis Hat or Elephant?','Pemenangnya dapet slot deck atas buat sore itu. Rekam deck pas lampu nyala.'],['06','Dinding Wonder Note','Tamu nulis Wonder Note, ditempel di dinding, dapet cap ganda. Bahan UGC yang manis.']];
+  const JS=['Cap tamu','Bundle','Lamplighter','Dongeng','Kuis','Wonder Note'];
   const path=$('#jpath'),g=$('#jstops'),pr=$('#jprince'),jsvg=$('#jsvg');
   const HP='M40 150 C 150 40, 230 40, 300 120 S 450 210, 520 120 S 680 20, 760 110 S 900 190, 960 90';
   const VP='M70 40 C 300 50, 300 150, 180 190 S 40 310, 170 360 S 320 470, 190 520 S 50 620, 250 680';
@@ -1034,7 +1040,7 @@ html{overflow-x:clip}
     jsvg.setAttribute('viewBox',vert?'0 0 340 720':'0 0 1000 230');path.setAttribute('d',vert?VP:HP);
     const len=path.getTotalLength();pts=J.map((_,i)=>path.getPointAtLength(len*(0.02+i*0.96/(J.length-1))));
     g.innerHTML=pts.map((p,i)=>{const right=p.x<170;const lbl=vert?`<text class="lbl" x="${right?p.x+32:p.x-32}" y="${p.y+6}" text-anchor="${right?'start':'end'}">${JS[i]}</text>`:'';
-      return `<g class="stop${i===5?' hot':''}" data-i="${i}" tabindex="0" role="button" aria-label="${J[i][0]}: ${J[i][1]}"><circle cx="${p.x}" cy="${p.y}" r="${vert?25:26}"/><text class="n" x="${p.x}" y="${p.y+5}" text-anchor="middle">${J[i][0]}</text>${lbl}</g>`}).join('');
+      return `<g class="stop${i===2?' hot':''}" data-i="${i}" tabindex="0" role="button" aria-label="${J[i][0]}: ${J[i][1]}"><circle cx="${p.x}" cy="${p.y}" r="${vert?25:26}"/><text class="n" x="${p.x}" y="${p.y+5}" text-anchor="middle">${J[i][0]}</text>${lbl}</g>`}).join('');
     $$('.stop',g).forEach(s=>{s.addEventListener('click',()=>{showJ(+s.dataset.i);buzz()});s.addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();showJ(+s.dataset.i)}})});
     showJ(ji)}
   function showJ(i){ji=(i+J.length)%J.length;$$('.stop',g).forEach(s=>s.classList.toggle('on',+s.dataset.i===ji));
@@ -1065,15 +1071,26 @@ html{overflow-x:clip}
   renderG();
 
   // budget sliders
-  const BU=[['Content creator + copywriter','Paket bulanan termasuk stok konten pra-launch',4,7],['Fotografer produk (sekali)','1 hari shoot, 20-30 foto edit',1.5,3],['Designer (per proyek)','Paspor, Wonder Note, menu board, template, landing page',2,3.5],['Seeding kit KOL & media','Sekitar 20-25 kit (merch + buku)',3,4.5],['Fee KOL terpilih','2-3 KOL aja',3,6],['Iklan Meta + TikTok','Mulai minggu ke-2',3,5],['Cetak','Paspor, Wonder Note, QR, banner',1.5,2.5]];
-  const jt=v=>(Math.round(v*10)/10).toLocaleString('id-ID')+' jt';
-  $('#brows').innerHTML=BU.map((b,i)=>`<div class="brow"><b>${b[0]}</b><output id="bo${i}"></output><input type="range" min="${b[2]}" max="${b[3]}" step="0.1" value="${(b[2]+b[3])/2}" data-i="${i}" aria-label="${b[0]}, ${b[2]} sampai ${b[3]} juta"><small>${b[1]} · ${jt(b[2])} sampai ${jt(b[3])}</small></div>`).join('');
+  const BU=[{n:'Content creator + copywriter',d:'Paket bulanan termasuk stok konten pra-launch',a:4,b:7},
+    {n:'Foto + video + edit',d:'Biasanya satu paket',p:1,u:[150,1000,50,300],q:[0,8,4]},
+    {n:'Designer',d:'Paspor, Wonder Note, menu board, template, feed',p:1,u:[50,300,10,50],q:[0,20,15]},
+    {n:'Seeding kit KOL & media',d:'Sekitar 20-25 kit (merch + buku)',a:3,b:4.5},
+    {n:'Fee KOL terpilih',d:'2-3 KOL aja',a:3,b:6},
+    {n:'Iklan Meta + TikTok',d:'Mulai minggu ke-2',a:3,b:5},
+    {n:'Cetak',d:'Paspor, Wonder Note, QR, banner',a:1.5,b:2.5}];
+  const jt=v=>(Math.round(v*100)/100).toLocaleString('id-ID')+' jt';
+  const rb=v=>v>=1000?(v/1000).toLocaleString('id-ID')+' jt':v+'rb';
+  $('#brows').innerHTML=BU.map((b,i)=>b.p?`<div class="brow proj"><b>${b.n} <span class="ptag">per proyek</span></b><output id="bo${i}"></output>
+      <label class="pl" for="bu${i}">Harga per proyek <em id="bu${i}v"></em></label><input type="range" id="bu${i}" class="bu" min="${b.u[0]}" max="${b.u[1]}" step="${b.u[2]}" value="${b.u[3]}" data-i="${i}">
+      <label class="pl" for="bq${i}">Jumlah proyek sebulan <em id="bq${i}v"></em></label><input type="range" id="bq${i}" class="bq" min="${b.q[0]}" max="${b.q[1]}" step="1" value="${b.q[2]}" data-i="${i}">
+      <small>${b.d} · ${rb(b.u[0])} sampai ${rb(b.u[1])} per proyek</small></div>`
+    :`<div class="brow"><b>${b.n}</b><output id="bo${i}"></output><input type="range" class="br" min="${b.a}" max="${b.b}" step="0.1" value="${(b.a+b.b)/2}" data-i="${i}" aria-label="${b.n}, ${b.a} sampai ${b.b} juta"><small>${b.d} · ${jt(b.a)} sampai ${jt(b.b)}</small></div>`).join('');
   const bIn=$$('#brows input');
-  const calcB=()=>{let t=0;bIn.forEach((r,i)=>{const v=+r.value;t+=v;$('#bo'+i).textContent=jt(v)});
-    $('#bTot').textContent='Rp'+fmt(Math.round(t*1e6));$('#bDot').style.left=((t-18)/(31.5-18)*100)+'%';
-    $('#bMsg').textContent=t<22?'Mode hemat. Pastiin seeding kit gak dikurangin.':t>28?'Mode gaspol. Cek dulu ada konten organik yang terbukti.':'Di tengah-tengah, masuk akal buat launch.'};
+  const calcB=()=>{let t=0;BU.forEach((b,i)=>{let v;if(b.p){const u=+$('#bu'+i).value,q=+$('#bq'+i).value;v=u*q/1000;$('#bu'+i+'v').textContent=rb(u);$('#bq'+i+'v').textContent=q+' proyek'}else v=+$('.br[data-i="'+i+'"]').value;t+=v;$('#bo'+i).textContent=jt(v)});
+    $('#bTot').textContent='Rp'+fmt(Math.round(t*1e6));$('#bDot').style.left=Math.max(0,Math.min(100,(t-14.5)/(39-14.5)*100))+'%';
+    $('#bMsg').textContent=t<20?'Mode hemat. Pastiin seeding kit gak dikurangin.':t>28?'Mode gaspol. Cek dulu ada konten organik yang terbukti.':'Di tengah-tengah, masuk akal buat bulan pertama.'};
   bIn.forEach(r=>r.addEventListener('input',calcB));
-  $('#bReset').addEventListener('click',()=>{bIn.forEach((r,i)=>r.value=(BU[i][2]+BU[i][3])/2);calcB();buzz()});calcB();
+  $('#bReset').addEventListener('click',()=>{BU.forEach((b,i)=>{if(b.p){$('#bu'+i).value=b.u[3];$('#bq'+i).value=b.q[2]}else $('.br[data-i="'+i+'"]').value=(b.a+b.b)/2});calcB();buzz()});calcB();
 
   // ===== Lamplighter mode =====
   const sky=$('#sky');sky.innerHTML=Array.from({length:90},()=>`<i style="left:${Math.random()*100}%;top:${Math.random()*100}%;animation-delay:${(Math.random()*3).toFixed(2)}s;transform:scale(${(.5+Math.random()).toFixed(2)})"></i>`).join('');

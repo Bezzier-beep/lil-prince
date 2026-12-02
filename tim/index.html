@@ -461,7 +461,7 @@ body.lamps .qopts button{color:#FBF4E3;border-color:#FBF4E366}
 .mitra .vcard{min-height:280px}
 .mitra .front{align-items:center;text-align:center}
 .mitra .pic{height:110px}
-.mitra .vcard .pic img{height:100px;max-height:100px;width:auto;max-width:100%;object-fit:contain}
+.mitra .pic img{height:100%;width:auto;max-width:100%;object-fit:contain}
 .path{align-items:stretch}.step{height:100%;justify-content:flex-start}
 body.lamps .vd.go .tag{color:#F0C64A}
 body.lamps .closing .eyebrow{color:#7B2331}
@@ -546,7 +546,7 @@ body.lamps .ctype button[aria-pressed="true"]{background:#F0C64A;color:#10241A}
 <header class="hero">
   <div class="side">
     <p class="hand" style="color:var(--green)">Struktur Tim<br>Marketing</p>
-    <p class="tiny">2 peran inti, 4 peran bintang, 3 mitra, dan ritme kerja mingguan.</p>
+    <p class="tiny">2 peran inti, 4 peran bintang, 3 mitra, dan alur kerjanya.</p>
     <p class="secret">Lampunya nyala. Kayak tim yang baru mulai, lampunya dinyalain satu-satu. Ada 5 lampu ngumpet di halaman ini.</p>
     <p class="credit">SHIRA MEDIA<br>× LIL PRINCE</p>
   </div>
@@ -656,18 +656,10 @@ body.lamps .ctype button[aria-pressed="true"]{background:#F0C64A;color:#10241A}
   <div class="pimg" style="background:var(--green);display:grid;place-items:center;padding:30px"><img src="img/stamp.webp" alt="Stiker perangko Lil Prince terbang" style="height:auto;object-fit:contain;transform:rotate(-4deg)"></div>
   <div>
     <div class="partno"><small>Planet</small><span>03</span></div>
-    <h2 style="margin-top:12px">Ritme Kerja</h2>
-    <p class="lead">Rapat singkat, siapa setujuin apa, dan alat kerja bareng.</p>
+    <h2 style="margin-top:12px">Alur Kerja</h2>
+    <p class="lead">Siapa setujuin apa, dan alat kerja bareng.</p>
     <div class="block" style="background:var(--green-2)"></div>
   </div>
-</section>
-
-<section class="rv">
-  <h2>Seminggu di asteroid kita</h2>
-  <p class="lead">Tap harinya buat lihat ada apa aja.</p>
-  <div class="week" id="week"></div>
-  <div class="legend"><span style="--c:#1F4A33">Rapat Senin</span><span style="--c:#E9B428">Harian</span><span style="--c:#EE9AA0">Briefing kru kios</span><span style="--c:#7B2331">Bulanan</span></div>
-  <div class="dinfo" id="dinfo" aria-live="polite"></div>
 </section>
 
 <section class="rv">
@@ -690,7 +682,7 @@ body.lamps .ctype button[aria-pressed="true"]{background:#F0C64A;color:#10241A}
       <li><label><input type="checkbox" id="t2"><span>Bikin 1 kalender konten bareng</span></label></li>
       <li><label><input type="checkbox" id="t3"><span>Satu folder aset: foto, ilustrasi, template</span></label></li>
       <li><label><input type="checkbox" id="t4"><span>Satu spreadsheet KPI mingguan</span></label></li>
-      <li><label><input type="checkbox" id="t5"><span>Jadwalin briefing kru kios tiap minggu</span></label></li>
+      <li><label><input type="checkbox" id="t5"><span>Sepakati alur persetujuan konten</span></label></li>
     </ul>
     <div class="tame"><button id="foxBtn" aria-label="Tap rubahnya"><img src="img/fox.webp" alt="Rubah"></button><div><p id="foxTxt">Tap rubahnya 3 kali. Tim juga gitu: kenal, percaya, baru jalan bareng.</p><span class="hearts" id="foxHearts" aria-hidden="true">♡♡♡</span></div></div>
   </div>
@@ -780,18 +772,6 @@ body.lamps .ctype button[aria-pressed="true"]{background:#F0C64A;color:#10241A}
   const steps=$$('.step');const onStep=i=>steps.forEach((s,j)=>s.classList.toggle('on',j<=i));
   steps.forEach(s=>s.addEventListener('click',()=>{onStep(+s.dataset.i);burst(s,6);buzz()}));
   $('#walk').addEventListener('click',()=>{onStep(-1);P.forEach((_,i)=>setTimeout(()=>{onStep(i);burst(steps[i],8)},reduceM?0:i*650+200))});
-
-  // week
-  const DAYS=['Sen','Sel','Rab','Kam','Jum','Sab','Min'];
-  const RIT={mon:['#1F4A33','Rapat Senin · 30 menit','Lead + content creator (+ freelance aktif)','Rekap angka minggu lalu, kalender konten minggu ini, kebutuhan desain.'],
-    day:['#E9B428','Harian','Content creator','Posting, Story, balas DM dan komentar, rekam Lamplighter Hour.'],
-    kru:['#EE9AA0','Briefing kru kios · 15 menit','Lead + kru kios','Bundle yang disorot minggu ini, cara nawarin paspor, kendala QRIS.'],
-    mon2:['#7B2331','Rapat bulanan (minggu pertama)','Seluruh tim + Shira','Persiapan Asteroid Landing Day, evaluasi KOL dan iklan, cek pemicu rekrut.']};
-  const WK=[['mon','day','mon2'],['day'],['day','kru'],['day'],['day'],['day'],['day']];
-  $('#week').innerHTML=DAYS.map((d,i)=>`<button class="day" data-d="${i}" aria-pressed="false">${d}<i>${WK[i].map(r=>`<span style="background:${RIT[r][0]}"></span>`).join('')}</i></button>`).join('');
-  const showD=i=>{$$('.day').forEach(b=>b.setAttribute('aria-pressed',+b.dataset.d===i));
-    $('#dinfo').innerHTML=WK[i].map(r=>{const x=RIT[r];return `<div class="ritx" style="border-left-color:${x[0]}"><b>${x[1]}</b><small>${x[2]}</small>${x[3]}</div>`}).join('')};
-  $$('.day').forEach(b=>b.addEventListener('click',()=>{showD(+b.dataset.d);buzz()}));showD(0);
 
   // approval
   const FS=[['Draft','Content creator nyusun draft + caption di kalender bareng.'],['Cek panduan','Ikut voice & tone? Nama menu dan tag bener?'],['Lead setujuin','Paling lambat H-2 buat feed.'],['Tayang','Posting sesuai jadwal kalender.']];

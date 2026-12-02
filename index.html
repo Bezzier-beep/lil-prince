@@ -1,0 +1,64 @@
+<!doctype html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Lil Prince Burger</title>
+<link rel="icon" href="img/badge.webp">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Grandstander:wght@700;800&family=Gochi+Hand&family=Nunito:wght@400;700;800&display=swap">
+<style>
+:root{--bg:#FBF4E3;--paper:#FFFDF6;--paper-2:#F1E4C2;--ink:#2A2118;--soft:#5A4A38;--green:#1F4A33;--gold:#E9B428;--rose:#7B2331}
+*{box-sizing:border-box}html{overflow-x:clip}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:Nunito,system-ui,sans-serif;line-height:1.5}
+.wrap{max-width:1080px;margin:0 auto;padding:0 16px}
+header{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:20px;align-items:center;padding:48px 0 24px}
+header img.p{width:100%;max-width:440px;height:auto;animation:f 6s ease-in-out infinite;cursor:pointer}
+@keyframes f{50%{transform:translateY(-12px) rotate(-2deg)}}
+h1{font-family:Grandstander,cursive;font-weight:800;font-size:clamp(2.2rem,6vw,4rem);line-height:1;color:var(--green);margin:10px 0}
+.hand{font-family:"Gochi Hand",cursive;font-size:1.5rem;color:var(--rose)}
+.badge{width:96px;height:auto}
+.grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;padding:10px 0 50px}
+a.card{display:flex;flex-direction:column;gap:6px;text-decoration:none;color:inherit;background:var(--paper);border:1.5px solid #D8CBA8;border-radius:24px;padding:20px;transition:transform .3s cubic-bezier(.3,1.6,.5,1),box-shadow .3s}
+a.card:nth-child(even){background:var(--paper-2)}
+a.card:hover,a.card:focus-visible{transform:translateY(-6px) rotate(-1deg);box-shadow:0 16px 30px #2a211822}
+a.card img{height:70px;width:auto;align-self:flex-start}
+a.card small{font-family:Grandstander,cursive;font-weight:700;letter-spacing:.18em;font-size:.72rem;color:var(--rose)}
+a.card b{font-family:Grandstander,cursive;font-weight:800;font-size:1.35rem;color:var(--green)}
+a.card span{color:var(--soft);font-size:.95rem}
+footer{text-align:center;padding:24px 0 40px;font-size:.85rem;color:var(--soft)}
+.spark{position:fixed;width:18px;pointer-events:none;animation:sp .8s ease-out forwards}
+@keyframes sp{to{transform:translate(var(--dx),var(--dy)) scale(.2);opacity:0}}
+@media (max-width:820px){.grid{grid-template-columns:1fr 1fr}}
+@media (max-width:560px){header{grid-template-columns:1fr;text-align:center;padding-top:28px}header img.p{max-width:300px;margin:auto}.badge{margin:auto}.grid{grid-template-columns:1fr}}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<main class="wrap">
+<header>
+  <div>
+    <img class="badge" src="img/badge.webp" alt="Logo Lil Prince Burger Bar">
+    <h1>Lil Prince Burger</h1>
+    <p class="hand">A Little Wonder in Every Bite.</p>
+    <p>Semua deck dan halaman interaktif Lil Prince di satu tempat. Pilih planetnya.</p>
+  </div>
+  <img class="p" id="pr" src="img/prince_fly.webp" alt="Ilustrasi Lil Prince terbang" width="760" height="600">
+</header>
+<nav class="grid" aria-label="Daftar halaman">
+  <a class="card" href="blueprint/"><img src="img/crown.webp" alt=""><small>01</small><b>Brand Blueprint</b><span>Siapa kita, cerita, suara, dan visual brand.</span></a>
+  <a class="card" href="marketing/"><img src="img/lamp.webp" alt=""><small>02</small><b>Digital Marketing Plan</b><span>Launch 12 Des, kalender konten, iklan, dan budget.</span></a>
+  <a class="card" href="menu/"><img src="img/planet.webp" alt=""><small>03</small><b>Nama Menu & Cerita</b><span>Menu inti, bundle, menu board, dan Wonder Note.</span></a>
+  <a class="card" href="tim/"><img src="img/fox.webp" alt=""><small>04</small><b>Struktur Tim</b><span>Siapa ngerjain apa, kapan rekrut, ritme kerja.</span></a>
+  <a class="card" href="kol-barter/"><img src="img/box.webp" alt=""><small>05</small><b>Brief KOL · Barter</b><span>Buat KOL dan media yang diundang tanpa fee.</span></a>
+  <a class="card" href="kol-paid/"><img src="img/stamp.webp" alt=""><small>06</small><b>Brief KOL · Paid</b><span>Buat KOL berbayar dan media buying.</span></a>
+</nav>
+</main>
+<footer>Lil Prince Burger × Shira Media · Made with Heart, Served with Wonder.</footer>
+<script>
+(function(){const p=document.getElementById('pr');if(matchMedia('(prefers-reduced-motion: reduce)').matches)return;
+p.addEventListener('click',()=>{const r=p.getBoundingClientRect();for(let i=0;i<12;i++){const s=document.createElement('img');s.src='img/star.webp';s.alt='';s.className='spark';const a=Math.PI*2*i/12,d=60+Math.random()*50;s.style.left=(r.left+r.width/2)+'px';s.style.top=(r.top+r.height/2)+'px';s.style.setProperty('--dx',Math.cos(a)*d+'px');s.style.setProperty('--dy',Math.sin(a)*d+'px');document.body.appendChild(s);setTimeout(()=>s.remove(),800)}})})();
+</script>
+</body>
+</html>

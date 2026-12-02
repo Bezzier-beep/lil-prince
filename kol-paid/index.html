@@ -1,0 +1,844 @@
+<!doctype html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Brief KOL Paid</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Grandstander:wght@600;700;800&family=Gochi+Hand&family=Nunito:wght@400;600;700;800&display=swap">
+<style>
+/* Layout: storybook editorial — cream pages, big sticker art, "Part. 0X" chapters, whiteboard doodles in ink green */
+:root{
+  --bg:#FBF4E3; --paper:#FFFDF6; --paper-2:#F1E4C2; --ink:#2A2118; --ink-soft:#5E5242;
+  --green:#1F4A33; --green-2:#6E9A35; --gold:#E9B428; --rose:#7B2331; --fox:#D9692B;
+  --line:#DCCDA6; --on-green:#FBF4E3; --shadow:rgba(42,33,24,.12);
+  --f-display:"Grandstander","Trebuchet MS",system-ui,sans-serif;
+  --f-body:"Nunito",system-ui,-apple-system,"Segoe UI",sans-serif;
+  --f-hand:"Gochi Hand","Comic Sans MS",cursive;
+  --r:18px;
+}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]){
+  --bg:#10241A; --paper:#173225; --paper-2:#1E3D2D; --ink:#F6EBD0; --ink-soft:#C9BC9C;
+  --green:#F0C64A; --green-2:#9CC25A; --gold:#F0C64A; --rose:#E98C93; --fox:#F08A4D;
+  --line:#2C4F3B; --on-green:#10241A; --shadow:rgba(0,0,0,.35); color-scheme:dark}}
+:root[data-theme="dark"]{
+  --bg:#10241A; --paper:#173225; --paper-2:#1E3D2D; --ink:#F6EBD0; --ink-soft:#C9BC9C;
+  --green:#F0C64A; --green-2:#9CC25A; --gold:#F0C64A; --rose:#E98C93; --fox:#F08A4D;
+  --line:#2C4F3B; --on-green:#10241A; --shadow:rgba(0,0,0,.35); color-scheme:dark}
+
+*{box-sizing:border-box}
+body{background:var(--bg);color:var(--ink);font-family:var(--f-body);font-size:17px;line-height:1.6;margin:0;
+  padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px));overflow-x:hidden}
+body.lamps{--bg:#0E1F17;--paper:#163024;--paper-2:#1C3A2B;--ink:#F6EBD0;--ink-soft:#CDBF9F;--green:#F0C64A;--line:#2C4F3B;--rose:#EE9AA0;--on-green:#10241A}
+body{transition:background .8s ease,color .8s ease}
+img{max-width:100%;height:auto;display:block}
+.wrap{max-width:1120px;margin:0 auto}
+h1,h2,h3{font-family:var(--f-display);font-weight:800;line-height:1.08;margin:0;text-wrap:balance;color:var(--green)}
+h2{font-size:clamp(2rem,4.6vw,3.2rem)}
+h3{font-size:1.3rem}
+p{margin:0}
+.hand{font-family:var(--f-hand);font-weight:400;color:var(--rose);font-size:1.45rem;line-height:1.15}
+.eyebrow{font-family:var(--f-display);font-weight:600;font-size:.78rem;letter-spacing:.22em;text-transform:uppercase;color:var(--rose)}
+section{padding-block:clamp(56px,9vw,110px);position:relative}
+.lead{max-width:60ch;color:var(--ink-soft);font-size:1.08rem;margin-top:14px}
+button{font:inherit;color:inherit;cursor:pointer}
+:focus-visible{outline:3px solid var(--gold);outline-offset:3px;border-radius:8px}
+
+/* nav */
+.nav{position:sticky;top:env(safe-area-inset-top,0px);z-index:20;background:color-mix(in srgb,var(--bg) 88%,transparent);backdrop-filter:blur(8px);
+  margin-inline:calc(-1 * max(16px,env(safe-area-inset-left,0px)));padding:10px max(16px,env(safe-area-inset-right,0px)) 10px max(16px,env(safe-area-inset-left,0px));border-bottom:1px solid var(--line)}
+body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);z-index:30;background:var(--bg)}
+.nav .wrap{display:flex;align-items:center;gap:14px}
+.nav .brand{font-family:var(--f-display);font-weight:700;color:var(--green);white-space:nowrap}
+.nav ul{display:flex;gap:6px;list-style:none;margin:0 0 0 auto;padding:0;overflow-x:auto;scrollbar-width:none}
+.nav a{display:block;padding:6px 12px;border-radius:99px;color:var(--ink-soft);text-decoration:none;font-weight:600;font-size:.88rem;white-space:nowrap}
+.nav a:hover,.nav a.on{background:var(--paper-2);color:var(--green)}
+.lampbtn{border:2px solid var(--green);background:transparent;border-radius:99px;padding:5px 12px;font-weight:700;font-size:.85rem;color:var(--green);white-space:nowrap}
+@media (max-width:760px){.nav ul{display:none}.nav .lampbtn{margin-left:auto}}
+
+/* hero */
+.hero{display:grid;grid-template-columns:1fr minmax(0,1.5fr) 56px;gap:24px;align-items:center;padding-block:48px 70px}
+.hero .side{display:flex;flex-direction:column;gap:28px;align-self:stretch;justify-content:space-between}
+.hero .tiny{font-size:.92rem;color:var(--ink-soft);max-width:24ch}
+.hero .credit{font-family:var(--f-display);font-weight:700;letter-spacing:.16em;font-size:.82rem;color:var(--green)}
+.hero .art{position:relative}
+.hero .art .prince{animation:float 6s ease-in-out infinite;filter:drop-shadow(0 18px 22px var(--shadow))}
+.hero h1{font-size:clamp(2.4rem,6.5vw,4.6rem);letter-spacing:.02em;text-align:center;margin-top:8px}
+.hero .tag{text-align:center;font-family:var(--f-hand);font-size:clamp(1.6rem,3vw,2.2rem);color:var(--rose);margin-top:4px}
+.vert{writing-mode:vertical-rl;font-family:var(--f-display);font-weight:700;letter-spacing:.24em;font-size:.8rem;color:var(--green);justify-self:end;display:flex;align-items:center;gap:18px}
+.vert i{display:block;width:26px;height:18px;background:var(--gold)}
+.twinkle{position:absolute;width:34px;animation:tw 2.6s ease-in-out infinite}
+@keyframes float{0%,100%{transform:translateY(0) rotate(-2deg)}50%{transform:translateY(-14px) rotate(1.5deg)}}
+@keyframes tw{0%,100%{transform:scale(1) rotate(0);opacity:1}50%{transform:scale(.7) rotate(20deg);opacity:.55}}
+@media (max-width:760px){.hero{grid-template-columns:1fr}.hero .side{order:2;flex-direction:row;flex-wrap:wrap}.vert{display:none}}
+
+/* doodles */
+.doodle{stroke:var(--green);fill:none;stroke-width:3;stroke-linecap:round;stroke-linejoin:round}
+.doodle.gold{stroke:var(--gold)}
+.doodle.rose{stroke:var(--rose)}
+
+/* part divider */
+.part{display:grid;grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr);gap:clamp(24px,5vw,64px);align-items:center}
+.part.flip{grid-template-columns:minmax(0,1.1fr) minmax(0,.9fr)}
+.part.flip .pimg{order:2}
+.pimg{border-radius:var(--r);overflow:hidden;box-shadow:0 20px 40px var(--shadow);max-height:520px}
+.pimg img{width:100%;height:100%;object-fit:cover}
+.partno{font-family:var(--f-display);font-weight:700;color:var(--ink);display:flex;align-items:baseline;gap:6px;line-height:.9}
+.partno small{font-size:1.4rem}
+.partno span{font-size:clamp(4.5rem,10vw,7.5rem)}
+.block{width:34px;height:22px;background:var(--gold);margin-top:24px}
+@media (max-width:760px){.part,.part.flip{grid-template-columns:1fr}.part.flip .pimg{order:0}.pimg{max-height:300px}}
+
+/* big idea circles */
+.trio{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:22px;margin-top:40px}
+.orb{background:none;border:0;padding:0;text-align:center;display:flex;flex-direction:column;align-items:center;gap:12px}
+.orb .ring{position:relative;width:min(230px,100%);aspect-ratio:1.35;display:grid;place-items:center}
+.orb .ring svg{position:absolute;inset:0;width:100%;height:100%}
+.orb .ring img{width:46%;transition:transform .35s cubic-bezier(.3,1.6,.5,1)}
+.orb:hover .ring img,.orb[aria-pressed="true"] .ring img{transform:scale(1.12) rotate(-6deg)}
+.orb h3{font-size:1.45rem}
+.orb .more{color:var(--ink-soft);max-width:28ch;min-height:3.2em}
+.orb[aria-pressed="true"] h3{color:var(--rose)}
+.motto{margin:34px auto 0;max-width:760px;background:var(--green);color:var(--on-green);border-radius:var(--r);padding:20px 26px;text-align:center;font-family:var(--f-hand);font-size:clamp(1.4rem,2.6vw,1.9rem);line-height:1.2}
+@media (max-width:700px){.trio{grid-template-columns:1fr}}
+
+/* essence */
+.essence{display:grid;grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr);gap:28px;margin-top:36px}
+.ess-card{background:var(--green);color:var(--on-green);border-radius:var(--r);padding:30px;position:relative;overflow:hidden;min-height:300px}
+.ess-card .eyebrow{color:var(--gold)}
+.ess-card blockquote{margin:14px 0 8px;font-family:var(--f-display);font-size:clamp(1.9rem,3.6vw,2.6rem);line-height:1.1}
+.ess-card img{position:absolute;right:16px;bottom:10px;width:70px}
+.pvm{display:flex;flex-direction:column;gap:22px}
+.pvm li{margin-bottom:4px}
+.pvm ul{margin:6px 0 0;padding-left:20px}
+@media (max-width:760px){.essence{grid-template-columns:1fr}}
+
+/* values */
+.cards4{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:18px;margin-top:36px}
+.vcard{background:var(--paper);border:1.5px solid var(--line);border-radius:var(--r);padding:20px;display:flex;flex-direction:column;gap:10px;transition:transform .3s cubic-bezier(.3,1.6,.5,1),box-shadow .3s}
+.vcard:nth-child(even){background:var(--paper-2)}
+.vcard .pic{height:120px;display:grid;place-items:center}
+.vcard .pic img{max-height:120px;width:auto}
+.vcard:hover{transform:translateY(-6px) rotate(-1deg);box-shadow:0 16px 30px var(--shadow)}
+@media (max-width:900px){.cards4{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media (max-width:480px){.cards4{grid-template-columns:1fr}}
+
+/* personality */
+.persona-row{display:grid;grid-template-columns:minmax(0,.8fr) minmax(0,1.2fr);gap:36px;align-items:center;margin-top:30px}
+.traits{list-style:none;padding:0;margin:0;display:flex;flex-direction:column;gap:14px}
+.traits li{font-family:var(--f-display);font-weight:600;font-size:clamp(1.25rem,2.4vw,1.6rem);color:var(--green);display:flex;gap:12px;align-items:center}
+.traits li::before{content:"✦";color:var(--gold)}
+.notme{margin-top:20px;background:var(--paper-2);border-radius:14px;padding:14px 18px}
+.notme b{color:var(--rose)}
+@media (max-width:760px){.persona-row{grid-template-columns:1fr}}
+
+/* tabs personas */
+.ptabs{display:flex;gap:10px;flex-wrap:wrap;margin-top:30px}
+.ptab{border:2px solid var(--line);background:var(--paper);border-radius:99px;padding:8px 16px;font-weight:700;display:flex;gap:8px;align-items:center}
+.ptab[aria-selected="true"]{border-color:var(--green);background:var(--green);color:var(--on-green)}
+.ptab .dot{width:9px;height:9px;border-radius:50%;background:var(--gold)}
+.ppanel{margin-top:22px;display:grid;grid-template-columns:minmax(0,260px) minmax(0,1fr);gap:28px;align-items:center;background:var(--paper);border:1.5px solid var(--line);border-radius:var(--r);padding:26px}
+.ppanel img{max-height:240px;width:auto;margin:auto;animation:pop .45s cubic-bezier(.3,1.6,.5,1)}
+.ppanel dl{display:grid;grid-template-columns:max-content minmax(0,1fr);gap:8px 18px;margin:16px 0 0}
+.ppanel dt{font-weight:800;color:var(--green)}
+.ppanel dd{margin:0}
+.badge-focus{display:inline-block;background:var(--gold);color:#2A2118;font-weight:800;font-size:.78rem;padding:3px 10px;border-radius:99px;margin-left:8px;vertical-align:middle;font-family:var(--f-body)}
+@keyframes pop{from{transform:scale(.7) rotate(-6deg);opacity:0}to{transform:none;opacity:1}}
+@media (max-width:640px){.ppanel{grid-template-columns:1fr}}
+
+/* positioning */
+.pos{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:40px;margin-top:30px;align-items:start}
+.pos .big{font-family:var(--f-hand);font-size:clamp(2rem,4vw,2.8rem);color:var(--rose);line-height:1.05}
+.hat{margin-top:26px;display:flex;gap:18px;align-items:center;background:none;border:2px dashed var(--line);border-radius:var(--r);padding:16px;text-align:left;width:100%}
+.hat img{width:130px;transition:transform .5s}
+.hat[aria-pressed="true"] img{transform:rotate(-8deg) scale(1.05)}
+.diffs{list-style:none;padding:0;margin:0;display:flex;flex-direction:column;gap:16px}
+.diffs li{display:grid;grid-template-columns:54px minmax(0,1fr);gap:10px}
+.diffs .n{font-family:var(--f-display);font-weight:700;font-size:2rem;color:var(--gold);line-height:1}
+.diffs b{font-family:var(--f-display);color:var(--green);font-size:1.15rem}
+@media (max-width:760px){.pos{grid-template-columns:1fr}}
+
+/* voice */
+.voice{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:26px;margin-top:30px}
+.tline{display:flex;flex-direction:column;gap:12px}
+.tl{border-radius:14px;padding:16px 18px;background:var(--paper-2)}
+.tl:first-child{background:var(--green);color:var(--on-green)}
+.tl:first-child .eyebrow{color:var(--gold)}
+.tl .q{font-family:var(--f-display);font-size:1.3rem;margin:4px 0}
+.tl small{opacity:.8}
+.say{background:var(--paper);border:1.5px solid var(--line);border-radius:var(--r);padding:22px;display:flex;flex-direction:column;gap:14px}
+.switch{display:flex;background:var(--paper-2);border-radius:99px;padding:4px;width:max-content;max-width:100%}
+.switch button{border:0;background:none;padding:6px 16px;border-radius:99px;font-weight:800}
+.switch button[aria-pressed="true"]{background:var(--green);color:var(--on-green)}
+.bubble{font-family:var(--f-hand);font-size:1.7rem;line-height:1.2;min-height:4.4em;position:relative}
+.bubble.bad{color:var(--ink-soft)}
+.bubble.bad::after{content:"";position:absolute;left:-4px;right:20%;top:42%;height:4px;background:var(--fox);border-radius:4px;transform:rotate(-3deg);animation:strike .5s ease-out}
+@keyframes strike{from{right:100%}}
+@media (max-width:760px){.voice{grid-template-columns:1fr}}
+
+/* palette */
+.pal{display:flex;flex-wrap:wrap;gap:18px;margin-top:28px}
+.sw{background:none;border:0;padding:0;display:flex;flex-direction:column;align-items:center;gap:6px;width:110px}
+.sw .c{width:84px;height:84px;border-radius:50%;border:2px solid var(--line);transition:transform .3s cubic-bezier(.3,1.6,.5,1)}
+.sw:hover .c{transform:scale(1.08) rotate(8deg)}
+.sw b{font-family:var(--f-display)}
+.sw small{color:var(--ink-soft);font-variant-numeric:tabular-nums}
+.visrow{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,.7fr);gap:30px;margin-top:30px;align-items:center}
+.visrow ul{padding-left:20px;margin:0;display:flex;flex-direction:column;gap:8px}
+.logos{display:flex;gap:16px;align-items:center;justify-content:center;flex-wrap:wrap}
+.logos img{width:150px}
+.toast{position:fixed;left:50%;bottom:calc(20px + env(safe-area-inset-bottom,0px));transform:translateX(-50%) translateY(30px);background:var(--green);color:var(--on-green);padding:10px 18px;border-radius:99px;font-weight:700;opacity:0;transition:.3s;z-index:40;pointer-events:none}
+.toast.show{opacity:1;transform:translateX(-50%)}
+@media (max-width:760px){.visrow{grid-template-columns:1fr}}
+
+/* ladder */
+.ladder{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:12px;align-items:end;margin-top:36px;min-height:330px}
+.step{border:1.5px solid var(--line);background:var(--paper);border-radius:16px;padding:14px;text-align:left;display:flex;flex-direction:column;gap:6px;transition:transform .3s cubic-bezier(.3,1.6,.5,1),background .3s}
+.step:nth-child(1){height:150px}.step:nth-child(2){height:190px}.step:nth-child(3){height:230px}.step:nth-child(4){height:270px}.step:nth-child(5){height:310px}
+.step .eyebrow{font-size:.68rem}
+.step b{font-family:var(--f-display);color:var(--green);font-size:1.05rem;line-height:1.15}
+.step.fav{background:var(--gold);border-color:var(--gold);color:#2A2118}
+.step.fav b,.step.fav .eyebrow{color:#2A2118}
+.step:hover{transform:translateY(-6px)}
+.step[aria-pressed="true"]{outline:3px solid var(--green);outline-offset:3px}
+.ldetail{margin-top:18px;background:var(--paper-2);border-radius:var(--r);padding:20px 24px;display:grid;grid-template-columns:minmax(0,1fr) 120px;gap:16px;align-items:center}
+.ldetail img{width:110px}
+@media (max-width:760px){.ladder{grid-template-columns:1fr;min-height:0}.step{height:auto!important}.ldetail{grid-template-columns:1fr}}
+
+/* journey */
+.journey{margin-top:30px;background:var(--paper);border:1.5px solid var(--line);border-radius:var(--r);padding:20px}
+.jsvg{width:100%;height:auto;display:block}
+.jsvg .stop{cursor:pointer}
+.jsvg .stop circle{fill:var(--rose);stroke:var(--bg);stroke-width:3;transition:r .2s}
+.jsvg .stop.on circle{fill:var(--gold)}
+.jsvg .stop text{fill:#FBF4E3;font-family:var(--f-display);font-weight:700;font-size:17px;pointer-events:none}
+.jsvg .stop.on text{fill:#2A2118}
+.jrow{display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:16px;align-items:center;margin-top:10px}
+.jrow button{border:2px solid var(--green);background:transparent;border-radius:99px;width:44px;height:44px;font-weight:800;color:var(--green)}
+.jcopy h3{font-size:1.35rem}
+.jcopy p{color:var(--ink-soft)}
+
+/* passport */
+.pp{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.1fr);gap:28px;margin-top:30px;align-items:start}
+.book{background:var(--green);color:var(--on-green);border-radius:var(--r);padding:24px;position:relative}
+.book h3{color:var(--gold)}
+.stamps{display:grid;grid-template-columns:repeat(6,1fr);gap:8px;margin:16px 0}
+.stamps span{aspect-ratio:1;border-radius:50%;border:2px dashed color-mix(in srgb,var(--on-green) 45%,transparent);display:grid;place-items:center;font-size:1.1rem}
+.stamps span.got{border-style:solid;border-color:var(--gold);background:color-mix(in srgb,var(--gold) 22%,transparent);animation:pop .35s}
+.ppbtns{display:flex;gap:10px;flex-wrap:wrap}
+.ppbtns button{border:0;border-radius:99px;padding:9px 16px;font-weight:800;background:var(--gold);color:#2A2118}
+.ppbtns button.ghost{background:transparent;color:var(--on-green);border:2px solid color-mix(in srgb,var(--on-green) 50%,transparent)}
+.tiers{display:flex;flex-direction:column;gap:12px}
+.tier{display:grid;grid-template-columns:76px minmax(0,1fr);gap:14px;align-items:center;background:var(--paper);border:1.5px solid var(--line);border-radius:16px;padding:12px 16px;opacity:.55;transition:.4s}
+.tier.open{opacity:1;border-color:var(--green);box-shadow:0 10px 24px var(--shadow)}
+.tier img{max-height:66px;width:auto;margin:auto;filter:grayscale(1);transition:.4s}
+.tier.open img{filter:none}
+.tier b{font-family:var(--f-display);color:var(--green);font-size:1.15rem}
+.tier small{color:var(--ink-soft);display:block}
+@media (max-width:760px){.pp{grid-template-columns:1fr}}
+
+/* rituals */
+.rits{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px;margin-top:30px}
+.rit{display:grid;grid-template-columns:90px minmax(0,1fr);gap:16px;background:var(--paper);border:1.5px solid var(--line);border-radius:var(--r);padding:18px}
+.rit img{max-height:96px;width:auto;margin:auto}
+.rit .when{font-family:var(--f-hand);color:var(--rose);font-size:1.3rem}
+.rit b{font-family:var(--f-display);color:var(--green);font-size:1.2rem}
+.lampglow{transition:filter .6s}
+body.lamps .lampglow{filter:drop-shadow(0 0 18px #F6C94A) drop-shadow(0 0 40px #F6C94A88)}
+@media (max-width:700px){.rits{grid-template-columns:1fr}}
+
+/* shira hub */
+.hub{display:grid;grid-template-columns:minmax(0,1fr) 260px minmax(0,1fr);grid-template-rows:auto auto;gap:18px;align-items:center;margin-top:30px}
+.hub .center{grid-row:1/3;grid-column:2;display:grid;place-items:center;position:relative}
+.hub .center img{width:150px;position:relative}
+.hub .center svg{position:absolute;inset:0;width:100%;height:100%}
+.asset{background:var(--paper);border:1.5px solid var(--line);border-radius:var(--r);padding:16px 18px}
+.asset b{font-family:var(--f-display);color:var(--green);font-size:1.1rem;display:block}
+@media (max-width:760px){.hub{grid-template-columns:1fr}.hub .center{grid-row:auto;grid-column:auto;height:200px}}
+
+/* kpi */
+.kpi{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.3fr);gap:24px;margin-top:30px}
+.star{background:var(--green);color:var(--on-green);border-radius:var(--r);padding:28px;display:flex;flex-direction:column;justify-content:space-between;gap:20px}
+.star .num{font-family:var(--f-display);font-weight:700;font-size:clamp(4.5rem,11vw,7rem);color:var(--gold);line-height:1;font-variant-numeric:tabular-nums}
+.star .eyebrow{color:var(--gold)}
+.minis{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px}
+.mini{border-bottom:2px solid var(--line);padding-bottom:14px}
+.mini .num{font-family:var(--f-display);font-weight:700;font-size:2.6rem;color:var(--green);font-variant-numeric:tabular-nums}
+@media (max-width:760px){.kpi{grid-template-columns:1fr}}
+
+/* closing */
+.closing{background:var(--green);color:var(--on-green);border-radius:28px;padding:clamp(28px,5vw,56px);display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,.9fr);gap:30px;align-items:center;margin-block:40px}
+.closing h2{color:var(--on-green)}
+.closing .eyebrow{color:var(--gold);margin-top:24px}
+.todo{list-style:none;padding:0;margin:12px 0 0;display:flex;flex-direction:column;gap:10px}
+.todo label{display:flex;gap:12px;align-items:flex-start;cursor:pointer}
+.todo input{width:20px;height:20px;accent-color:var(--gold);margin-top:3px;flex:none}
+.todo input:checked + span{text-decoration:line-through;opacity:.6}
+.closing .prince{animation:float 6s ease-in-out infinite}
+@media (max-width:760px){.closing{grid-template-columns:1fr}}
+footer{padding-block:24px 40px;text-align:center;color:var(--ink-soft);font-size:.85rem}
+
+
+/* ---- playful layer ---- */
+.ic{width:18px;height:18px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round;flex:none}
+.lampbtn{display:inline-flex;align-items:center;gap:6px;min-height:40px}
+button{-webkit-tap-highlight-color:transparent}
+button:active,.tabbar a:active{transform:scale(.95)}
+.prog{position:absolute;left:0;right:0;bottom:-2px;height:3px;background:color-mix(in srgb,var(--gold) 25%,transparent)}
+.prog::before{content:"";position:absolute;left:0;top:0;bottom:0;width:calc(var(--k,0)*100%);background:var(--gold)}
+.prog img{position:absolute;top:-14px;left:calc(var(--k,0)*100% - 14px);width:28px;transform:rotate(8deg);pointer-events:none}
+.nav{position:sticky}
+.hero .prince{cursor:pointer}
+.hero .prince.spin{animation:spin .8s cubic-bezier(.3,1.4,.5,1),float 6s ease-in-out .8s infinite}
+@keyframes spin{0%{transform:scale(1)}40%{transform:scale(.9) rotate(-10deg)}100%{transform:scale(1) rotate(0)}}
+.spark{position:fixed;width:22px;height:22px;margin:-11px 0 0 -11px;pointer-events:none;z-index:60;animation:spk .8s ease-out forwards}
+@keyframes spk{to{transform:translate(var(--dx),var(--dy)) rotate(160deg) scale(.3);opacity:0}}
+/* flip cards */
+.vcard{position:relative;padding:0;border:0;background:none;text-align:left;perspective:900px;min-height:270px;display:block;font:inherit}
+.vcard .face{position:absolute;inset:0;border-radius:var(--r);border:1.5px solid var(--line);padding:20px;display:flex;flex-direction:column;gap:10px;backface-visibility:hidden;-webkit-backface-visibility:hidden;transition:transform .6s cubic-bezier(.3,1.3,.5,1)}
+.vcard .front{background:var(--paper)}
+.vcard:nth-child(even) .front{background:var(--paper-2)}
+.vcard .back{background:var(--green);color:var(--on-green);transform:rotateY(180deg);justify-content:center;font-size:1.05rem}
+.vcard .back h3{color:var(--gold)}
+.vcard[aria-pressed="true"] .front{transform:rotateY(-180deg)}
+.vcard[aria-pressed="true"] .back{transform:rotateY(0)}
+.vcard .pic{height:130px;display:grid;place-items:center}
+.vcard .pic img{max-height:130px;width:auto;transition:transform .4s cubic-bezier(.3,1.6,.5,1)}
+.vcard:hover .pic img{transform:rotate(-8deg) scale(1.08)}
+.vcard:hover{transform:none;box-shadow:none}
+.vcard:nth-child(even){background:none}
+.vcard .tap{font-family:var(--f-hand);color:var(--rose);font-size:1.15rem;margin-top:auto}
+.jcopy.pop{animation:pop .4s cubic-bezier(.3,1.6,.5,1)}
+.jsvg .stop text.lbl{fill:var(--green);font-family:var(--f-display);font-weight:800;font-size:19px}
+.hint,.dots{display:none}
+.tabbar{display:none}
+@media (max-width:760px){
+  body{font-size:16px;padding-bottom:calc(76px + env(safe-area-inset-bottom,0px))}
+  section{padding-block:52px}
+  h2{font-size:clamp(1.9rem,8vw,2.4rem)}
+  .tabbar{display:flex;position:fixed;left:10px;right:10px;bottom:calc(10px + env(safe-area-inset-bottom,0px));z-index:35;background:var(--green);border-radius:22px;padding:6px;justify-content:space-between;box-shadow:0 12px 30px rgba(0,0,0,.25)}
+  .tabbar a{flex:1;display:flex;flex-direction:column;align-items:center;gap:2px;padding:7px 2px;border-radius:16px;color:color-mix(in srgb,var(--on-green) 75%,transparent);text-decoration:none;font-size:.68rem;font-weight:800;min-height:48px;justify-content:center;transition:background .25s,color .25s}
+  .tabbar a .ic{width:22px;height:22px}
+  .tabbar a.on{background:var(--gold);color:#2A2118}
+  .tabbar a.on .ic{animation:pop .4s cubic-bezier(.3,1.6,.5,1)}
+  .hero{padding-block:24px 40px;gap:12px}
+  .hero .art{order:-1}
+  .hero h1{font-size:2.5rem}
+  .hint{display:block;font-family:var(--f-hand);color:var(--rose);font-size:1.15rem;margin:22px 0 -18px;text-align:right;animation:nudge 1.6s ease-in-out infinite}
+  @keyframes nudge{50%{transform:translateX(-8px)}}
+  .swipe{display:flex!important;overflow-x:auto;scroll-snap-type:x mandatory;gap:14px;margin-inline:-16px;padding:20px 16px 10px;scroll-padding-inline:16px;scrollbar-width:none;min-height:0}
+  .swipe::-webkit-scrollbar{display:none}
+  .swipe>*{flex:0 0 80%;scroll-snap-align:center}
+  .dots{display:flex;justify-content:center;gap:7px;margin-top:10px}
+  .dots i{width:8px;height:8px;border-radius:99px;background:var(--line);transition:width .3s,background .3s}
+  .dots i.on{width:22px;background:var(--gold)}
+  .trio>.orb{background:var(--paper);border:1.5px solid var(--line);border-radius:var(--r);padding:18px}
+  .vcard{min-height:300px}
+  .step{height:auto!important;min-height:190px;justify-content:flex-start}
+  .ptabs{flex-wrap:nowrap;overflow-x:auto;margin-inline:-16px;padding:4px 16px;scrollbar-width:none}
+  .ptabs::-webkit-scrollbar{display:none}
+  .ptab{white-space:nowrap;min-height:44px}
+  .ppanel{padding:20px;touch-action:pan-y}
+  .ppanel img{max-height:170px}
+  .ppanel::after{content:"geser buat persona lain ←→";font-family:var(--f-hand);color:var(--rose);font-size:1.1rem;text-align:center}
+  .journey{padding:12px}
+  .jsvg{max-width:380px;margin:0 auto}
+  .jrow{position:sticky;bottom:calc(88px + env(safe-area-inset-bottom,0px));background:var(--paper);border:1.5px solid var(--line);border-radius:16px;padding:10px;box-shadow:0 10px 24px var(--shadow);touch-action:pan-y}
+  .jcopy h3{font-size:1.15rem}
+  .jcopy p{font-size:.92rem}
+  .stamps span{font-size:1.3rem}
+  .ppbtns button{min-height:46px;flex:1 1 auto}
+  .rit{grid-template-columns:70px minmax(0,1fr)}
+  .star .num{font-size:5rem}
+  .closing{border-radius:22px}
+  .toast{bottom:calc(92px + env(safe-area-inset-bottom,0px))}
+}
+
+
+/* ===== Lamplighter mode: night sky, lantern light, hidden-lamp hunt ===== */
+.sky{position:fixed;inset:0;z-index:0;pointer-events:none;opacity:0;transition:opacity 1.2s ease}
+.sky i{position:absolute;width:3px;height:3px;border-radius:50%;background:#FFF6D6;box-shadow:0 0 6px #FFE9A8;animation:tw 3s ease-in-out infinite}
+body.lamps .sky{opacity:1}
+main,footer,header{position:relative;z-index:1}
+.glow{position:fixed;left:0;top:0;width:340px;height:340px;margin:-170px 0 0 -170px;border-radius:50%;pointer-events:none;z-index:2;
+  background:radial-gradient(circle,rgba(255,214,120,.28) 0%,rgba(255,200,90,.12) 35%,rgba(255,200,90,0) 70%);opacity:0;transition:opacity .6s;mix-blend-mode:screen}
+body.lamps .glow{opacity:1}
+.posts{position:fixed;top:90px;bottom:90px;width:34px;z-index:3;pointer-events:none;display:flex;flex-direction:column;justify-content:space-between;opacity:0;transition:opacity .8s}
+.posts.l{left:6px}.posts.r{right:6px}
+.posts img{width:30px;filter:grayscale(1) brightness(.6);transition:filter .5s}
+body.lamps .posts{opacity:1}
+body.lamps .posts img.lit{filter:drop-shadow(0 0 10px #F6C94A) drop-shadow(0 0 24px #F6C94Aaa)}
+@media (max-width:1240px){.posts{display:none}}
+@media (max-width:640px){.hud{font-size:.78rem;padding:6px 10px 6px 8px;right:10px}.hud .dots5 i{width:8px;height:8px}}
+.hl{position:absolute;z-index:4;width:54px;height:54px;border:0;background:none;padding:0;cursor:pointer;display:none;align-items:center;justify-content:center}
+body.lamps .hl{display:flex;animation:pop .5s cubic-bezier(.3,1.6,.5,1)}
+.hl img{width:36px;filter:grayscale(1) brightness(.75);transition:filter .4s,transform .4s}
+.hl::after{content:"";position:absolute;inset:4px;border-radius:50%;border:2px dashed rgba(240,198,74,.7);animation:spinr 6s linear infinite}
+.hl.lit::after{display:none}
+.hl.lit img{filter:drop-shadow(0 0 10px #F6C94A) drop-shadow(0 0 26px #F6C94A);transform:scale(1.15)}
+@keyframes spinr{to{transform:rotate(360deg)}}
+.hud{position:fixed;right:16px;top:calc(74px + env(safe-area-inset-top,0px));z-index:25;background:#10241A;color:#F6EBD0;border:2px solid #F0C64A;border-radius:99px;padding:8px 14px 8px 10px;font-family:var(--f-display);font-weight:700;font-size:.9rem;display:none;align-items:center;gap:8px;box-shadow:0 10px 24px rgba(0,0,0,.35)}
+body.lamps .hud{display:flex}
+.hud .dots5{display:flex;gap:4px}
+.hud .dots5 i{width:10px;height:10px;border-radius:50%;border:1.5px solid #F0C64A}
+.hud .dots5 i.on{background:#F0C64A;box-shadow:0 0 8px #F0C64A}
+.secret{display:none;font-family:var(--f-hand);color:#F0C64A;font-size:1.3rem;line-height:1.2;margin-top:10px;text-shadow:0 0 12px rgba(240,198,74,.45)}
+body.lamps .secret{display:block;animation:pop .6s cubic-bezier(.3,1.6,.5,1)}
+.countdown{font-family:var(--f-display);font-weight:700;color:var(--rose);font-size:.95rem;margin-top:6px}
+.reward{position:fixed;inset:0;z-index:70;display:none;place-items:center;background:rgba(8,20,14,.72);padding:16px}
+.reward.show{display:grid}
+.reward .box{background:#10241A;color:#F6EBD0;border:3px solid #F0C64A;border-radius:24px;max-width:440px;padding:28px;text-align:center;animation:pop .5s cubic-bezier(.3,1.6,.5,1)}
+.reward .box img{height:110px;width:auto;margin:0 auto 10px;filter:drop-shadow(0 0 16px #F6C94A)}
+.reward h3{color:#F0C64A;font-size:1.6rem}
+.reward p{margin-top:10px}
+.reward .code{display:inline-block;margin-top:14px;font-family:var(--f-display);font-weight:800;letter-spacing:.18em;background:#F0C64A;color:#10241A;padding:8px 16px;border-radius:12px}
+.reward button{margin-top:18px;border:2px solid #F0C64A;background:transparent;color:#F0C64A;border-radius:99px;padding:8px 20px;font-weight:800;min-height:44px}
+/* Wonder Note envelope */
+.wn{margin-top:22px;display:grid;grid-template-columns:auto minmax(0,1fr);gap:18px;align-items:center;background:var(--paper);border:2px dashed var(--line);border-radius:var(--r);padding:18px 20px}
+.wn button{border:0;background:var(--rose);color:#FBF4E3;border-radius:16px;padding:12px 16px;font-weight:800;min-height:48px;display:flex;gap:8px;align-items:center}
+.wn .note{font-family:var(--f-hand);font-size:1.5rem;line-height:1.2;color:var(--green)}
+.wn .note.pop{animation:pop .45s cubic-bezier(.3,1.6,.5,1)}
+@media (max-width:640px){.wn{grid-template-columns:1fr}}
+/* tame the fox */
+.tame{margin-top:24px;display:flex;gap:16px;align-items:center;background:rgba(255,255,255,.28);border:2px dashed rgba(16,36,26,.3);border-radius:18px;padding:14px 16px}
+.tame button{border:0;background:none;padding:0;cursor:pointer;flex:none}
+.tame img{width:110px;transition:transform .5s cubic-bezier(.3,1.6,.5,1)}
+.tame .hearts{color:var(--rose);font-size:1.3rem;letter-spacing:4px}
+.tame p{font-family:var(--f-hand);font-size:1.3rem;line-height:1.2}
+
+/* reveal */
+.rv{transition:transform .7s cubic-bezier(.2,.8,.2,1),opacity .7s}
+.rv.pre{transform:translateY(26px);opacity:.001}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}.rv.pre{transform:none;opacity:1}}
+</style>
+<style>
+html{overflow-x:clip}
+.sky{overflow:hidden}
+.orb .ring img{width:42%}
+@media (max-width:760px){section>.hl{top:-34px!important}}
+body.lamps .closing .eyebrow{color:#7B2331}
+.ver{display:inline-block;background:var(--rose);color:#FBF4E3;border-radius:99px;padding:4px 12px;font-weight:800;font-size:.85rem;margin-top:8px}
+/* show tiles */
+.tiles{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;margin-top:26px}
+.tiles .vcard{min-height:230px}
+.tiles .front{align-items:center;text-align:center}
+.tiles .pic{height:96px}
+.tiles .vcard .pic img{height:90px;max-height:90px;width:auto;max-width:100%;object-fit:contain}
+body.lamps .tiles .back{background:#1F4A33!important;color:#FBF4E3!important}
+@media (max-width:760px){.tiles{grid-template-columns:1fr 1fr}.tiles .vcard{min-height:220px}}
+@media (max-width:420px){.tiles{grid-template-columns:1fr}}
+/* message checker */
+.check{margin-top:28px;display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,.8fr);gap:20px;align-items:center}
+.msg{display:flex;gap:14px;align-items:flex-start;background:var(--paper);border:1.5px solid var(--line);border-radius:18px;padding:14px 16px;margin-bottom:10px;cursor:pointer}
+.msg input{width:26px;height:26px;accent-color:var(--green);flex:none;margin-top:2px}
+.msg b{font-family:var(--f-display);color:var(--green);display:block}
+.msg span{font-size:.92rem;color:var(--ink-soft)}
+.msg.on{border-color:var(--gold);background:color-mix(in srgb,var(--gold) 16%,var(--paper))}
+.meter{background:#1F4A33;color:#FBF4E3;border-radius:var(--r);padding:22px;text-align:center}
+.meter .big{font-family:var(--f-display);font-weight:800;font-size:3.4rem;color:#F0C64A;line-height:1}
+.meter .bar{height:14px;border-radius:99px;background:#FBF4E333;overflow:hidden;margin:14px 0}
+.meter .bar i{display:block;height:100%;background:#F0C64A;width:0;transition:width .5s cubic-bezier(.3,1.6,.5,1)}
+.meter p{font-family:var(--f-hand);font-size:1.35rem;line-height:1.2}
+@media (max-width:760px){.check{grid-template-columns:1fr}}
+/* storyboard */
+.story{margin-top:28px;display:grid;grid-template-columns:minmax(0,.8fr) minmax(0,1.2fr);gap:22px;align-items:center}
+.phone{width:min(260px,70vw);aspect-ratio:9/16;margin:auto;border-radius:30px;border:8px solid #1F2A22;background:#10241A;position:relative;overflow:hidden;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:12px;padding:20px;text-align:center;color:#FBF4E3}
+.phone img{max-height:42%;max-width:80%;width:auto;animation:pop .45s cubic-bezier(.3,1.6,.5,1)}
+.phone .pcap{font-family:var(--f-hand);font-size:1.3rem;line-height:1.2}
+.phone .time{position:absolute;top:12px;left:12px;font-weight:800;font-size:.8rem;background:#F0C64A;color:#10241A;border-radius:99px;padding:2px 10px}
+.phone .prog2{position:absolute;bottom:0;left:0;height:5px;background:#F0C64A;width:0}
+.beats{display:flex;flex-direction:column;gap:8px}
+.beat{display:grid;grid-template-columns:96px minmax(0,1fr);gap:12px;align-items:center;border:1.5px solid var(--line);background:var(--paper);border-radius:14px;padding:10px 14px;text-align:left;font:inherit;color:var(--ink);min-height:48px}
+.beat small{font-weight:800;color:var(--rose)}
+.beat b{font-family:var(--f-display);color:var(--green)}
+.beat[aria-pressed="true"]{background:#1F4A33;color:#FBF4E3;border-color:#1F4A33}
+.beat[aria-pressed="true"] b,.beat[aria-pressed="true"] small{color:#F0C64A}
+.play{margin-top:12px;border:0;border-radius:99px;padding:10px 20px;font-weight:800;background:var(--rose);color:#FBF4E3;min-height:46px}
+@media (max-width:760px){.story{grid-template-columns:1fr}}
+/* deal tabs */
+.dtabs{display:flex;gap:8px;margin-top:24px;flex-wrap:wrap}
+.dtabs button{border:2px solid var(--green);background:transparent;color:var(--green);border-radius:99px;padding:8px 18px;font-weight:800;min-height:44px}
+.dtabs button[aria-pressed="true"]{background:var(--green);color:var(--on-green)}
+.deal{margin-top:14px;display:grid;gap:8px}
+.drow{display:grid;grid-template-columns:170px minmax(0,1fr);gap:14px;background:var(--paper);border:1.5px solid var(--line);border-radius:14px;padding:12px 16px;animation:pop .35s cubic-bezier(.3,1.6,.5,1)}
+.drow:nth-child(even){background:var(--paper-2)}
+.drow b{font-family:var(--f-display);color:var(--green)}
+@media (max-width:560px){.drow{grid-template-columns:1fr;gap:2px}}
+/* concept finder */
+.finder{margin-top:28px;background:var(--green);color:var(--on-green);border-radius:var(--r);padding:24px;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:22px;align-items:center}
+.finder .eyebrow{color:var(--gold)}
+.fopts{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px}
+.fopts button{border:2px solid color-mix(in srgb,var(--on-green) 45%,transparent);background:transparent;color:var(--on-green);border-radius:99px;padding:8px 14px;font-weight:800;min-height:44px}
+.fopts button[aria-pressed="true"]{background:var(--gold);color:#2A2118;border-color:var(--gold)}
+.fres{background:var(--bg);color:var(--ink);border-radius:20px;padding:20px;display:grid;grid-template-columns:80px minmax(0,1fr);gap:14px;align-items:center;min-height:170px}
+.fres img{width:80px;height:auto;animation:pop .45s cubic-bezier(.3,1.6,.5,1)}
+.fres h3{color:var(--green)}
+.fres .for{font-family:var(--f-hand);color:var(--rose);font-size:1.2rem}
+body.lamps .finder{background:#1F4A33;color:#FBF4E3}
+body.lamps .fopts button{color:#FBF4E3;border-color:#FBF4E366}
+body.lamps .fopts button[aria-pressed="true"]{color:#2A2118;background:#F0C64A}
+@media (max-width:760px){.finder{grid-template-columns:1fr}}
+/* do dont game */
+.game{margin-top:28px;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:22px;align-items:center}
+.gcard{background:#FFFDF6;color:#2A2118;border-radius:20px;box-shadow:0 14px 28px var(--shadow);padding:26px;font-family:var(--f-hand);font-size:1.6rem;line-height:1.2;min-height:190px;display:flex;align-items:center;justify-content:center;text-align:center;transition:transform .35s cubic-bezier(.3,1.6,.5,1),background .3s}
+.gcard.l{transform:translateX(-30px) rotate(-8deg);background:#F6D9DC}
+.gcard.r{transform:translateX(30px) rotate(8deg);background:#E2EBC9}
+.gbtns{display:flex;gap:12px;margin-top:16px}
+.gbtns button{flex:1;border:0;border-radius:16px;padding:14px;font-weight:800;font-size:1.05rem;min-height:52px}
+.gbtns .dn{background:#7B2331;color:#FBF4E3}
+.gbtns .dy{background:#1F4A33;color:#FBF4E3}
+.gscore{font-weight:800;margin-top:12px;min-height:1.5em}
+.lists{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.lists div{background:var(--paper);border:1.5px solid var(--line);border-radius:16px;padding:14px}
+.lists h4{font-family:var(--f-display);margin:0 0 6px}
+.lists ul{margin:0;padding-left:18px;font-size:.9rem}
+.lists li.new{animation:pop .4s}
+@media (max-width:760px){.game{grid-template-columns:1fr}.lists{grid-template-columns:1fr}}
+/* timeline countdown */
+.cd{display:flex;gap:10px;flex-wrap:wrap;margin-top:18px}
+.cd div{background:#1F4A33;color:#FBF4E3;border-radius:16px;padding:12px 16px;text-align:center;min-width:76px}
+.cd b{display:block;font-family:var(--f-display);font-size:2rem;color:#F0C64A;line-height:1}
+.tl{margin-top:22px;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px}
+.tlc{border:1.5px solid var(--line);background:var(--paper);border-radius:18px;padding:16px;position:relative}
+.tlc .d{font-family:var(--f-hand);color:var(--rose);font-size:1.2rem}
+.tlc b{font-family:var(--f-display);color:var(--green);display:block;font-size:1.15rem}
+.tlc p{margin:4px 0 0;font-size:.9rem;color:var(--ink-soft)}
+.tlc.hot{background:#1F4A33;color:#FBF4E3;border-color:#1F4A33}
+.tlc.hot b,.tlc.hot .d{color:#F0C64A}.tlc.hot p{color:#FBF4E3cc}
+@media (max-width:760px){.tl{grid-template-columns:1fr 1fr}}
+/* caption builder */
+.cap{margin-top:28px;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:22px;align-items:start}
+.cap label{font-weight:800;display:block;margin-top:10px}
+.cap input,.cap select{width:100%;font:inherit;border:1.5px solid var(--line);border-radius:12px;padding:10px 12px;background:var(--paper);color:var(--ink);min-height:46px}
+.capout{background:#FFFDF6;color:#2A2118;border-radius:18px;padding:18px;box-shadow:0 10px 24px var(--shadow);white-space:pre-wrap;font-size:.95rem;min-height:220px}
+.capbtn{margin-top:12px;border:0;border-radius:99px;padding:10px 20px;font-weight:800;background:var(--green);color:var(--on-green);min-height:46px}
+body.lamps .capbtn{background:#F0C64A;color:#10241A}
+@media (max-width:760px){.cap{grid-template-columns:1fr}}
+/* kit unbox */
+.kit{margin-top:26px;display:grid;grid-template-columns:minmax(0,.8fr) minmax(0,1.2fr);gap:22px;align-items:center}
+.kitbox{border:0;background:none;padding:0;display:grid;place-items:center;min-height:220px}
+.kitbox img{width:min(240px,60vw);height:auto;transition:transform .4s cubic-bezier(.3,1.6,.5,1)}
+.kitbox:hover img{transform:rotate(-4deg) scale(1.04)}
+.kitbox.open img{transform:rotate(6deg) scale(.9)}
+.items{display:flex;flex-wrap:wrap;gap:10px}
+.it{background:var(--paper);color:var(--ink);border:1.5px solid var(--line);border-radius:14px;padding:10px 14px;font-weight:800;display:flex;gap:8px;align-items:center;opacity:0;transform:translateY(10px) scale(.9);transition:all .4s cubic-bezier(.3,1.6,.5,1)}
+.it img{height:30px;width:auto}
+.it.show{opacity:1;transform:none}
+@media (max-width:760px){.kit{grid-template-columns:1fr}}
+</style>
+
+<div class="sky" id="sky" aria-hidden="true"></div><div class="glow" id="glow" aria-hidden="true"></div><div class="posts l" aria-hidden="true"></div><div class="posts r" aria-hidden="true"></div><div class="hud" id="hud" role="status"><img src="img/lamp.webp" alt="" style="width:18px"><span id="hudTxt">Cari 5 lampu</span><span class="dots5" id="hudDots"><i></i><i></i><i></i><i></i><i></i></span></div>
+<nav class="nav" aria-label="Bagian"><div class="prog" id="prog" aria-hidden="true"><img src="img/s_prince.webp" alt=""></div>
+  <div class="wrap">
+    <span class="brand">Lil Prince ✦</span>
+    <ul>
+      <li><a href="#intinya">Intinya</a></li>
+      <li><a href="#pesan">Planet 01</a></li>
+      <li><a href="#kerjasama">Planet 02</a></li>
+      <li><a href="#teknis">Planet 03</a></li>
+      <li><a href="#kit">Penutup</a></li>
+    </ul>
+    <button class="lampbtn" id="lampBtn" aria-pressed="false"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 18h6M10 21h4M12 3a6 6 0 0 0-3.5 10.9c.6.5 1 1.2 1 2V16h5v-.1c0-.8.4-1.5 1-2A6 6 0 0 0 12 3z"/></svg><span id="lampTxt">Nyalain lampu</span></button>
+  </div>
+</nav>
+
+<main class="wrap">
+<header class="hero">
+  <div class="side">
+    <p class="hand" style="color:var(--green)">Brief KOL<br>& Media</p>
+    <span class="ver" id="verTag"></span>
+    <p class="tiny">Launch Sabtu, 12 Desember 2026. Sleman, Jogja.</p>
+    <p class="secret">Lampunya nyala, pas banget buat syuting. Ada 5 lampu ngumpet di brief ini.</p>
+    <p class="credit">SHIRA MEDIA<br>× LIL PRINCE</p>
+  </div>
+  <div class="art">
+    <img class="twinkle" src="img/star.webp" alt="" style="left:6%;top:12%">
+    <img class="twinkle" src="img/star.webp" alt="" style="right:8%;top:4%;animation-delay:.9s;width:26px">
+    <img class="twinkle" src="img/star.webp" alt="" style="right:2%;top:58%;animation-delay:1.6s;width:22px">
+    <img class="prince" src="img/prince_fly.webp" alt="Ilustrasi Lil Prince terbang dengan syal kuning" width="760" height="600">
+    <h1 id="heroT"></h1>
+    <p class="tag">Ayo bikin konten di asteroid kecil kami</p>
+  </div>
+  <div class="vert">MADE WITH HEART, SERVED WITH WONDER. <i></i></div>
+</header>
+
+<section id="intinya" class="rv">
+  <button class="hl" style="right:2%;top:40px" aria-label="Lampu tersembunyi, klik buat nyalain"><img src="img/lamp.webp" alt=""></button>
+  <p class="eyebrow">Halo, kenalan dulu yuk</p>
+  <h2>A Little Wonder in Every Bite.</h2>
+  <p class="lead">Lil Prince Burger itu storybook burger bar: kios burger kecil di tepi sawah, di tengah taman Lil Prince milik Shira Media, penerbit independen sejak 2008. Datang buat burger, pulang bawa buku, merch, dan cerita.</p>
+  <div class="trio swipe" id="goals"></div>
+</section>
+
+<section class="rv">
+  <h2>Yang perlu kamu tunjukkan</h2>
+  <p class="lead">Tap kartunya buat lihat detailnya. Usahain minimal tiga masuk frame.</p>
+  <div class="tiles" id="tiles"></div>
+</section>
+
+<section id="pesan" class="part rv">
+  <div class="pimg"><img src="img/bookmark.webp" alt="Ilustrasi bookmark Lil Prince meraih mawar dalam kubah kaca" style="object-position:50% 20%"></div>
+  <div>
+    <div class="partno"><small>Planet</small><span>01</span></div>
+    <h2 style="margin-top:12px">Pesan & Alur Video</h2>
+    <p class="lead" id="p1lead"></p>
+    <svg width="170" height="30" viewBox="0 0 170 30" aria-hidden="true" style="margin-top:22px"><path class="doodle gold" d="M4 18c14-16 26-16 38 0s26 16 40 0 26-16 40 0 26 14 44-2"/></svg>
+  </div>
+</section>
+
+<section class="rv">
+  <h2 id="msgT"></h2>
+  <p class="lead">Udah selesai ngedit? Centang pesan yang udah masuk ke videomu.</p>
+  <div class="check">
+    <div id="msgs"></div>
+    <div class="meter" aria-live="polite"><p class="eyebrow" style="color:#F0C64A">Siap tayang?</p><div class="big" id="mBig">0/3</div><div class="bar"><i id="mBar"></i></div><p id="mTxt">Yuk mulai centang.</p></div>
+  </div>
+</section>
+
+<section class="rv">
+  <button class="hl" style="left:1%;top:30px" aria-label="Lampu tersembunyi, klik buat nyalain"><img src="img/lamp.webp" alt=""></button>
+  <h2 id="flowT"></h2>
+  <p class="lead">Lima ketukan, 30-45 detik, vertikal 9:16. Tap tiap ketukan atau putar storyboard-nya.</p>
+  <div class="story">
+    <div><div class="phone" id="phone" aria-live="polite"></div><p style="text-align:center"><button class="play" id="play">▶ Putar storyboard</button></p></div>
+    <div class="beats" id="beats"></div>
+  </div>
+</section>
+
+<section id="kerjasama" class="part flip rv">
+  <div class="pimg"><img src="img/postcard.webp" alt="Ilustrasi postcard Lil Prince terbang dikelilingi rubah, burung, dan mawar"></div>
+  <div>
+    <svg width="150" height="60" viewBox="0 0 150 60" aria-hidden="true"><path class="doodle" d="M4 46c20 2 30-8 26-22S14 8 12 22s16 26 34 20 22-26 14-34-22 4-12 22 30 18 44 6 14-28 4-30-14 12 0 28 20 10 30 4"/></svg>
+    <div class="partno"><small>Planet</small><span>02</span></div>
+    <h2 style="margin-top:12px">Kerja Sama & Konsep</h2>
+    <p class="lead" id="p2lead"></p>
+    <div class="block"></div>
+  </div>
+</section>
+
+<section class="rv">
+  <h2 id="dealT"></h2>
+  <p class="lead">Pilih kamu KOL atau media, lihat ketentuannya.</p>
+  <div class="dtabs" id="dtabs"><button data-t="kol" aria-pressed="true">Aku KOL</button><button data-t="media" aria-pressed="false">Aku media</button></div>
+  <div class="deal" id="deal" aria-live="polite"></div>
+</section>
+
+<section class="rv">
+  <h2>Konsep mana yang cocok buat kamu?</h2>
+  <p class="lead" id="delivL"></p>
+  <div class="finder">
+    <div>
+      <p class="eyebrow">Konsep finder</p>
+      <h3 style="color:inherit">Kontenmu biasanya soal apa?</h3>
+      <div class="fopts" id="fopts"></div>
+    </div>
+    <div class="fres" id="fres" aria-live="polite"></div>
+  </div>
+</section>
+
+<section class="rv">
+  <button class="hl" style="right:2%;top:30px" aria-label="Lampu tersembunyi, klik buat nyalain"><img src="img/lamp.webp" alt=""></button>
+  <h2>Do atau Don't?</h2>
+  <p class="lead">Mini game: baca kartunya, tebak boleh atau jangan. Jawabanmu masuk ke daftar di bawah.</p>
+  <div class="game">
+    <div><div class="gcard" id="gcard"></div><div class="gbtns"><button class="dn" id="gNo">✕ Don't</button><button class="dy" id="gYes">✓ Do</button></div><p class="gscore" id="gscore" aria-live="polite"></p></div>
+    <div class="lists"><div><h4 style="color:var(--green)">Do ✓</h4><ul id="lDo"></ul></div><div><h4 style="color:var(--rose)">Don't ✕</h4><ul id="lNo"></ul></div></div>
+  </div>
+</section>
+
+<section id="teknis" class="part rv">
+  <div class="pimg" style="background:var(--green);display:grid;place-items:center;padding:30px"><img src="img/stamp.webp" alt="Stiker perangko Lil Prince terbang" style="height:auto;object-fit:contain;transform:rotate(-4deg)"></div>
+  <div>
+    <div class="partno"><small>Planet</small><span>03</span></div>
+    <h2 style="margin-top:12px" id="p3T"></h2>
+    <p class="lead">Kapan datang, kapan kirim draft, kapan tayang, dan apa yang dilaporin.</p>
+    <div class="block" style="background:var(--green-2)"></div>
+  </div>
+</section>
+
+<section class="rv">
+  <h2>Hitung mundur ke launch</h2>
+  <div class="cd" id="cd" aria-live="off"></div>
+  <div class="tl" id="tl"></div>
+  <h3 style="margin-top:30px">Ketentuan teknis</h3>
+  <div class="deal" id="tech"></div>
+</section>
+
+<section class="rv">
+  <button class="hl" style="left:1%;top:30px" aria-label="Lampu tersembunyi, klik buat nyalain"><img src="img/lamp.webp" alt=""></button>
+  <h2>Bikin caption kamu</h2>
+  <p class="lead">Isi sedikit, nanti caption lengkap dengan tag, hashtag, dan CTA langsung jadi. Tinggal salin.</p>
+  <div class="cap">
+    <div>
+      <label for="cName">Nama akunmu</label><input id="cName" placeholder="@akunkamu" maxlength="40">
+      <label for="cCode">Kode voucher pribadimu</label><input id="cCode" placeholder="KODE-KOL" maxlength="24">
+      <label for="cCon">Konsep</label><select id="cCon"></select>
+      <label for="cMenu">Menu yang kamu sebut</label><select id="cMenu"><option>B-612 Classic</option><option>The Fox's Crunch</option><option>Lamplighter Wings</option><option>Sunset Fries</option><option>Rose Sauce</option></select>
+    </div>
+    <div><div class="capout" id="capout"></div><button class="capbtn" id="capCopy">Salin caption</button></div>
+  </div>
+</section>
+
+<div class="closing rv" id="kit" style="position:relative;display:block">
+  <button class="hl" style="right:20px;top:20px" aria-label="Lampu tersembunyi, klik buat nyalain"><img src="img/lamp.webp" alt=""></button>
+  <h2>Sampai ketemu di asteroid kecil kami.</h2>
+  <p class="eyebrow">Yang kamu terima · tap kotaknya</p>
+  <div class="kit">
+    <button class="kitbox" id="kitBtn" aria-label="Buka seeding kit"><img src="img/s_box.webp" alt="Kotak seeding kit"></button>
+    <div class="items" id="items"></div>
+  </div>
+  <p style="margin-top:18px;font-weight:800">Kontak: Aldo Winoto · WhatsApp +62 821-3612-1556</p>
+  <div class="tame"><button id="foxBtn" aria-label="Tap rubahnya"><img src="img/fox.webp" alt="Rubah"></button><div><p id="foxTxt">Tap rubahnya 3 kali. Kayak followermu nanti: datang sekali, balik lagi, terus jadi langganan.</p><span class="hearts" id="foxHearts" aria-hidden="true">♡♡♡</span></div></div>
+</div>
+</main>
+<footer id="foot"></footer>
+<nav class="tabbar" aria-label="Navigasi cepat"><a href="#intinya"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3l2.2 5.6L20 9.3l-4.4 3.9 1.3 5.8L12 16l-4.9 3 1.3-5.8L4 9.3l5.8-.7z"/></svg><span>Intinya</span></a><a href="#pesan"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><rect x="6" y="2" width="12" height="20" rx="2"/><path d="M11 18h2"/></svg><span>Planet 01</span></a><a href="#kerjasama"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 12l4-4 5 3 5-3 4 4-9 8z"/></svg><span>Planet 02</span></a><a href="#teknis"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18M8 3v4M16 3v4"/></svg><span>Planet 03</span></a><a href="#kit"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 8h16v12H4zM2 5h20v3H2zM12 5v15"/></svg><span>Penutup</span></a></nav>
+<div class="reward" id="reward" role="dialog" aria-modal="true" aria-labelledby="rwT"><div class="box"><img src="img/lamp.webp" alt=""><h3 id="rwT">Lampunya nyala semua!</h3><p>Kamu jeli banget. Detail kecil kayak gini yang bikin konten Lil Prince beda: tunjukin lampu taman pas Lamplighter Hour, ya.</p><span class="code">KODE: LAMPU-44</span><p style="font-size:.9rem;opacity:.8">Sebut kode ini ke kasir pas kunjungan, ada kejutan kecil.</p><button id="rwClose">Sip, lanjut</button></div></div>
+<div class="toast" id="toast" role="status"></div>
+
+<script>
+const D={"key": "paid", "ver": "Versi Paid / Media Buying", "hero": "VERSI PAID", "p1lead": "Tiga pesan yang wajib masuk, dan urutan video yang kami saranin.", "p2lead": "Fee, deliverables, hak pakai, dan empat konsep konten.", "msgT": "3 pesan yang wajib masuk", "flowT": "Alur video", "dealT": "Bentuk kerja sama: Paid", "deliv": "Per KOL: 1 video TikTok/Reels (30-45 detik) + 3 Story (1 dengan link dan kode voucher) + collab post dengan akun brand. Konsep dipilih bareng brand.", "p3T": "Teknis, Timeline & Pembayaran", "goal3": ["Ajak audiens datang", "Beli bundle, diukur lewat kode voucher dan link pribadimu."], "ready": "Mantap, siap kirim draft buat disetujui ✦", "cta": "Kode voucher + link di Story.", "review": "Review menu (rasa, porsi, harga), coba Rose Sauce, tutup dengan bundle dan Wonder Note.", "deal": {"kol": [["Yang diterima", "Fee sesuai rate card + seeding kit + bundle gratis pas kunjungan + kode voucher pribadi"], ["Deliverables", "1 video TikTok/Reels + 3 Story (1 dengan link) + collab post dengan akun brand"], ["Konsep", "Dipilih bareng dari 4 konsep; tiga pesan utama wajib masuk"], ["Draft & revisi", "Draft wajib disetujui brand; revisi maksimal 2x"], ["Jadwal tayang", "Tanggal dan jam ditentuin brand (12-14 Des 2026)"], ["Masa tayang", "Gak dihapus minimal 3 bulan"], ["Hak pakai", "Brand boleh pakai ulang dan jadiin iklan (Spark Ads / partnership ads) selama 3 bulan"], ["Label iklan", "Wajib label paid partnership / #ad"], ["Eksklusivitas", "Gak promosiin kedai burger lain di Jogja 7 hari sebelum dan sesudah tayang"]], "media": [["Bentuk", "Advertorial / artikel berbayar + posting di sosial media milik media, sesuai paket"], ["Kepastian tayang", "Dijamin tayang pada tanggal yang disepakati"], ["Isi", "Disusun bareng; brand ngasih poin pesan utama dan setujuin draft final"], ["Materi dari brand", "Press kit, foto resolusi tinggi, narasumber (owner / Shira), link dan kode voucher"], ["Laporan", "Link tayang + data views/reach sesuai paket"]]}, "dos": ["Tunjukin burger bareng buku atau merch", "Sebut nama menu dan bundle dengan jelas", "Rekam pas golden hour atau Lamplighter Hour", "Tampilin detail kecil: Wonder Note, cap paspor, lampu taman", "Cantumin kode voucher, link, tag akun, dan lokasi", "Pasang label paid partnership / #ad"], "donts": ["Fokus ke makanan doang kayak review kuliner biasa", "Pakai filter berat yang ngubah warna makanan dan tempat", "Masuk treehouse tanpa didampingi tim", "Bandingin langsung sama brand atau kafe lain", "Nyebut harga atau promo di luar yang ada di brief", "Unggah sebelum draft final disetujui"], "tl": [["Kam 10 Des", "Kunjungan", "Soft opening (konfirmasi slot)"], ["Jum 11 Des", "Kirim draft", "Paling lambat 12.00. Revisi maks 2x, 12 jam"], ["Sab 12 - Sen 14 Des", "Tayang", "Sesuai jadwal dari brand"], ["H+3 & H+7", "Laporan", "Insight + pemakaian kode voucher"]], "tech": [["Platform", "TikTok atau Instagram Reels di akun KOL, collab post dengan akun brand"], ["Durasi & format", "30-45 detik, vertikal 9:16, HD"], ["Revisi", "Maksimal 2x, dikerjain dalam 12 jam setelah feedback"], ["Tag & lokasi", "@lilprinceburger (usulan handle), @shiramedia, lokasi Google Maps Lil Prince Burger"], ["Hashtag wajib", "#LilPrinceBurger #ALittleWonderInEveryBite #ShiraMedia"], ["CTA", "“Pakai kode [KODE-KOL] untuk bundle Once Upon a Bite” + link di Story"], ["Laporan", "Screenshot insight (views, reach, saves, shares) hari ke-3 dan ke-7 + pemakaian kode voucher"], ["Pembayaran", "50% setelah kesepakatan ditandatangani, 50% setelah tayang dan laporan hari ke-7 diterima"], ["Pembatalan", "Konten gak tayang sesuai jadwal tanpa pemberitahuan: pembayaran kedua gak dibayarkan"]], "kit": [["crown", "Fee sesuai kesepakatan"], ["s_plane", "Sticker pack"], ["bookmark", "Bookmark"], ["postcard", "Postcard"], ["box", "1 buku pilihan Shira"], ["stamp", "Tame Me Passport cap “First Traveler”"], ["s_rose", "Wonder Note tulisan tangan"], ["planet", "Bundle gratis pas kunjungan"], ["star", "Kode voucher pribadi"]]};
+(function(){
+  const $=(s,r=document)=>r.querySelector(s), $$=(s,r=document)=>[...r.querySelectorAll(s)];
+  const store={get(k){try{return localStorage.getItem(k)}catch(e){return null}},set(k,v){try{localStorage.setItem(k,v)}catch(e){}}};
+  const K='lpk'+D.key+'-';
+  const reduceM=matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const toast=(m)=>{const t=$('#toast');t.textContent=m;t.classList.add('show');clearTimeout(t._h);t._h=setTimeout(()=>t.classList.remove('show'),1700)};
+  function buzz(){try{navigator.vibrate&&navigator.vibrate(8)}catch(e){}}
+  function burst(el,n=10){if(reduceM)return;const r=el.getBoundingClientRect();
+    for(let i=0;i<n;i++){const s=document.createElement('img');s.src='img/star.webp';s.alt='';s.className='spark';
+      const a=Math.PI*2*i/n+Math.random()*.5,d=50+Math.random()*50;
+      s.style.left=(r.left+r.width/2)+'px';s.style.top=(r.top+r.height/2)+'px';s.style.setProperty('--dx',Math.cos(a)*d+'px');s.style.setProperty('--dy',Math.sin(a)*d+'px');
+      document.body.appendChild(s);setTimeout(()=>s.parentNode&&s.parentNode.removeChild(s),800)}}
+  const esc=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+
+  // fill text
+  $('#verTag').textContent=D.ver;$('#heroT').textContent=D.hero;$('#p1lead').textContent=D.p1lead;$('#p2lead').textContent=D.p2lead;
+  $('#msgT').textContent=D.msgT;$('#flowT').textContent=D.flowT;$('#dealT').textContent=D.dealT;$('#delivL').textContent=D.deliv;$('#p3T').textContent=D.p3T;
+  $('#foot').textContent='Lil Prince Burger · Brief KOL & Media · '+D.ver+' · Desember 2026';
+
+  const lb=$('#lampBtn');
+  const setLamps=on=>{document.body.classList.toggle('lamps',on);lb.setAttribute('aria-pressed',on);$('#lampTxt').textContent=on?'Matiin lampu':'Nyalain lampu'};
+  lb.addEventListener('click',()=>{const on=!document.body.classList.contains('lamps');setLamps(on);buzz();burst(lb);if(on)toast('Lamplighter Hour: waktu terbaik buat syuting ✦')});
+
+  // goals orbs
+  const G=[['plane','Kenalin destinasi baru','Lil Prince Burger di Sleman/Jogja, pas launch Sabtu 12 Desember 2026.','doodle'],['box','Bukan cuma makan','Ada buku, merch, dan pengalaman yang bisa dibawa pulang.','doodle gold'],['star',D.goal3[0],D.goal3[1],'doodle']];
+  $('#goals').innerHTML=G.map((g,i)=>`<button class="orb" aria-pressed="${i===0}" data-more="${esc(g[2])}"><span class="ring"><svg viewBox="0 0 230 170" aria-hidden="true"><path class="${g[3]}" d="M115 12c58-2 104 26 102 70-2 46-52 76-108 74C52 154 10 124 12 82 14 40 60 14 118 10"/></svg><img src="img/${g[0]}.webp" alt=""${g[0]==='star'?' style="width:26%"':''}></span><h3>${g[1]}</h3><p class="more"></p></button>`).join('');
+  const orbs=$$('.orb');
+  const setOrb=o=>{orbs.forEach(x=>{x.setAttribute('aria-pressed',x===o);$('.more',x).textContent=x===o?x.dataset.more:''})};
+  orbs.forEach(o=>o.addEventListener('click',()=>{setOrb(o);burst($('.ring',o),8);buzz()}));setOrb(orbs[0]);
+
+  // tiles
+  const T=[['badge','Kios','Dinding beige melengkung, awning burgundy “Made with Heart, Served with Wonder.”, jendela bulat, pintu kayu melengkung.'],['s_prince','Taman','Patung Pangeran Kecil, sculpture planet, lampu antik, jalan bertuliskan “The Little Prince”.'],['bird','Treehouse','Le Petit Prince Tree House Gallery: koleksi langka dari berbagai negara. Akses VIP, masuknya didampingi tim.'],['planet','Menu','B-612 Classic, The Fox\'s Crunch, Lamplighter Wings, Sunset Fries, Rose Sauce.'],['box','Bundle unggulan','Once Upon a Bite: burger + Sunset Fries + 1 buku pilihan Shira.'],['s_plane','Merch','Postcard, sticker pack, bookmark, tumbler 900ml warna hijau tua, emas, krem.']];
+  $('#tiles').innerHTML=T.map(t=>`<button class="vcard" aria-pressed="false"><span class="face front"><span class="pic"><img src="img/${t[0]}.webp" alt=""></span><h3>${t[1]}</h3><span class="tap">tap ↻</span></span><span class="face back"><h3>${t[1]}</h3><span>${t[2]}</span></span></button>`).join('');
+  $$('.vcard').forEach(c=>c.addEventListener('click',()=>{c.setAttribute('aria-pressed',c.getAttribute('aria-pressed')!=='true');buzz()}));
+
+  // messages
+  const M=[['Kayak masuk ke halaman buku','Kios mungil, taman Lil Prince, sawah, lampu taman yang dinyalain pas senja.'],['Burgernya enak, ada ceritanya','Minimal satu menu disebut pakai namanya, misalnya B-612 Classic.'],['Pulang bawa sesuatu','Once Upon a Bite atau merch, Wonder Note, dan Tame Me Passport.']];
+  $('#msgs').innerHTML=M.map((m,i)=>`<label class="msg"><input type="checkbox" id="m${i}"><div><b>${m[0]}</b><span>${m[1]}</span></div></label>`).join('');
+  const upM=(fx)=>{const n=$$('#msgs input').filter(x=>x.checked).length;$$('.msg').forEach(l=>l.classList.toggle('on',$('input',l).checked));
+    $('#mBig').textContent=n+'/3';$('#mBar').style.width=(n/3*100)+'%';$('#mTxt').textContent=['Yuk mulai centang.','Bagus, satu udah masuk.','Dikit lagi!',D.ready][n];if(n===3&&fx){burst($('#mBig'),16);toast('Siap tayang ✦')}};
+  $$('#msgs input').forEach(cb=>{if(store.get(K+cb.id)==='1')cb.checked=true;cb.addEventListener('change',()=>{store.set(K+cb.id,cb.checked?'1':'0');upM(true);buzz()})});upM(false);
+
+  // storyboard
+  const V=[['0-3 dtk','Hook','Visual kios atau lampu taman menyala.','lamp'],['3-10 dtk','Masuk taman','Jalan lewat patung dan planet.','s_prince'],['10-20 dtk','Gigitan pertama','Close-up burger + sebut nama menunya.','planet'],['20-35 dtk','Buka cerita','Wonder Note, buku, atau merch.','box'],['35-45 dtk','CTA',D.cta,'star']];
+  $('#beats').innerHTML=V.map((v,i)=>`<button class="beat" data-i="${i}" aria-pressed="${i===0}"><small>${v[0]}</small><span><b>${v[1]}</b><br>${v[2]}</span></button>`).join('');
+  let playT=[];
+  const showB=i=>{const v=V[i];$$('.beat').forEach(b=>b.setAttribute('aria-pressed',+b.dataset.i===i));
+    $('#phone').innerHTML=`<span class="time">${v[0]}</span><img src="img/${v[3]}.webp" alt=""><b style="font-family:var(--f-display);color:#F0C64A;font-size:1.3rem">${v[1]}</b><span class="pcap">${v[2]}</span><span class="prog2" style="width:${(i+1)/V.length*100}%"></span>`};
+  $$('.beat').forEach(b=>b.addEventListener('click',()=>{playT.forEach(clearTimeout);showB(+b.dataset.i);buzz()}));showB(0);
+  $('#play').addEventListener('click',()=>{playT.forEach(clearTimeout);playT=V.map((_,i)=>setTimeout(()=>{showB(i);if(i===V.length-1)burst($('#phone'),12)},reduceM?0:i*1300));buzz()});
+
+  // deal
+  const showDeal=t=>{$$('#dtabs button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.t===t));$('#deal').innerHTML=D.deal[t].map(r=>`<div class="drow"><b>${r[0]}</b><span>${r[1]}</span></div>`).join('')};
+  $$('#dtabs button').forEach(b=>b.addEventListener('click',()=>{showDeal(b.dataset.t);buzz()}));showDeal('kol');
+
+  // concept finder
+  const CON=[['portrait_light','Golden Hour Escape','Lifestyle, aesthetic','Datang sore, jalan di taman, Lamplighter Hour, makan ngadep sawah. Tutup dengan “satu matahari terbenam saja tidak pernah cukup” + Sunset Fries.','Lifestyle & aesthetic'],['s_rose','Bite & Book','Bookstagram, BookTok','Pilih buku dari rak Shira, buka Once Upon a Bite, baca halaman pertama sambil makan. Sebut alasan milih bukunya.','Buku & bacaan'],['fox','Honest Food Review','Food reviewer',D.review,'Kuliner'],['sheep','Little Planet Day Out','Keluarga, parenting','Ajak anak nyari patung Pangeran Kecil dan planetnya, paket Little Planet Family, buku anak buat dibawa pulang.','Keluarga & anak']];
+  $('#fopts').innerHTML=CON.map((c,i)=>`<button data-c="${i}" aria-pressed="false">${c[4]}</button>`).join('');
+  const showCon=i=>{const c=CON[i];$$('#fopts button').forEach(b=>b.setAttribute('aria-pressed',+b.dataset.c===i));$('#fres').innerHTML=`<img src="img/${c[0]}.webp" alt=""><div><span class="for">cocok buat: ${c[2]}</span><h3>${c[1]}</h3><p>${c[3]}</p></div>`};
+  $$('#fopts button').forEach(b=>b.addEventListener('click',()=>{showCon(+b.dataset.c);burst(b,8);buzz()}));showCon(0);
+
+  // do dont game
+  const GM=D.dos.map(t=>[t,1]).concat(D.donts.map(t=>[t,0]));
+  for(let i=GM.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[GM[i],GM[j]]=[GM[j],GM[i]]}
+  let gi=0,gs=0,busy=false;
+  const showG=()=>{const c=$('#gcard');c.className='gcard';if(gi>=GM.length){c.textContent=`Selesai! Bener ${gs} dari ${GM.length} ✦`;$('#gYes').textContent='Main lagi';$('#gNo').style.display='none';return}c.textContent=GM[gi][0]};
+  const ans=v=>{if(busy)return;if(gi>=GM.length){gi=0;gs=0;$('#lDo').innerHTML='';$('#lNo').innerHTML='';$('#gYes').textContent='✓ Do';$('#gNo').style.display='';$('#gscore').textContent='';showG();return}
+    busy=true;const g=GM[gi],ok=v===g[1];if(ok)gs++;const c=$('#gcard');c.classList.add(v?'r':'l');
+    $('#gscore').textContent=ok?'Bener! ✦':(g[1]?'Eh, yang ini justru Do.':'Hmm, yang ini Don\'t.');
+    const li=document.createElement('li');li.className='new';li.textContent=g[0];(g[1]?$('#lDo'):$('#lNo')).appendChild(li);
+    if(ok)burst(c,6);buzz();setTimeout(()=>{gi++;busy=false;showG()},reduceM?300:900)};
+  $('#gYes').addEventListener('click',()=>ans(1));$('#gNo').addEventListener('click',()=>ans(0));showG();
+
+  // countdown + timeline
+  const LAUNCH=new Date('2026-12-12T10:00:00+07:00').getTime();
+  const tick=()=>{let ms=Math.max(0,LAUNCH-Date.now());const d=Math.floor(ms/864e5),h=Math.floor(ms/36e5)%24,m=Math.floor(ms/6e4)%60,s=Math.floor(ms/1e3)%60;
+    $('#cd').innerHTML=ms?[[d,'hari'],[h,'jam'],[m,'menit'],[s,'detik']].map(x=>`<div><b>${x[0]}</b>${x[1]}</div>`).join(''):'<div><b>✦</b>Udah launch!</div>'};
+  tick();setInterval(tick,1000);
+  $('#tl').innerHTML=D.tl.map((t,i)=>`<div class="tlc ${i===2?'hot':''}"><span class="d">${t[0]}</span><b>${t[1]}</b><p>${t[2]}</p></div>`).join('');
+  $('#tech').innerHTML=D.tech.map(r=>`<div class="drow"><b>${r[0]}</b><span>${r[1]}</span></div>`).join('');
+
+  // caption
+  $('#cCon').innerHTML=CON.map(c=>`<option>${c[1]}</option>`).join('');
+  const OPEN={'Golden Hour Escape':'Satu matahari terbenam saja tidak pernah cukup. Apalagi kalau ditemenin Sunset Fries ✨','Bite & Book':'Burger di tangan kanan, buku di tangan kiri. Halaman pertama paling enak dibaca sambil makan 📖','Honest Food Review':'Review jujur: storybook burger bar pertama di Jogja 🍔','Little Planet Day Out':'Hari ini kami nyari Pangeran Kecil dan planetnya di taman 🌍'};
+  const fCap=()=>{const nm=$('#cName').value.trim(),code=($('#cCode').value.trim()||'KODE-KOL').toUpperCase(),con=$('#cCon').value,menu=$('#cMenu').value;
+    return `${OPEN[con]}\n\nNyobain ${menu} di Lil Prince Burger, kios burger kecil di tepi sawah di tengah taman Lil Prince. Pulangnya bawa Wonder Note dan cap di Tame Me Passport.\n\nPakai kode ${code} untuk bundle Once Upon a Bite${D.key==='paid'?' (link di Story)':''}.\n\n📍 Lil Prince Burger, Sleman\n@lilprinceburger @shiramedia${nm?' · by '+nm:''}\n#LilPrinceBurger #ALittleWonderInEveryBite #ShiraMedia${D.key==='paid'?' #ad':''}`};
+  const renderCap=()=>{$('#capout').textContent=fCap()};
+  ['cName','cCode','cCon','cMenu'].forEach(id=>{const el=$('#'+id);const v=store.get(K+id);if(v)el.value=v;el.addEventListener('input',()=>{store.set(K+id,el.value);renderCap()});el.addEventListener('change',renderCap)});renderCap();
+  $('#capCopy').addEventListener('click',e=>{const t=fCap();burst(e.currentTarget,8);buzz();if(navigator.clipboard&&navigator.clipboard.writeText)navigator.clipboard.writeText(t).then(()=>toast('Caption disalin ✦'),()=>toast('Gak bisa nyalin di sini, salin manual ya'));else toast('Salin manual ya')});
+
+  // kit
+  $('#items').innerHTML=D.kit.map(k=>`<span class="it"><img src="img/${k[0]}.webp" alt="">${k[1]}</span>`).join('');
+  $('#kitBtn').addEventListener('click',e=>{const b=e.currentTarget,open=!b.classList.contains('open');b.classList.toggle('open',open);
+    $$('.it').forEach((it,i)=>{clearTimeout(it._t);if(open)it._t=setTimeout(()=>it.classList.add('show'),reduceM?0:i*160);else it.classList.remove('show')});if(open)burst(b,14);buzz()});
+
+  // ===== Lamplighter mode =====
+  const sky=$('#sky');sky.innerHTML=Array.from({length:90},()=>`<i style="left:${Math.random()*100}%;top:${Math.random()*100}%;animation-delay:${(Math.random()*3).toFixed(2)}s;transform:scale(${(.5+Math.random()).toFixed(2)})"></i>`).join('');
+  $$('.posts').forEach(p=>p.innerHTML=Array.from({length:6},()=>'<img src="img/lamp.webp" alt="">').join(''));
+  const postImgs=$$('.posts img'),glow=$('#glow');
+  const moveGlow=(x,y)=>{glow.style.transform=`translate(${x}px,${y}px)`};
+  addEventListener('pointermove',e=>{if(document.body.classList.contains('lamps'))moveGlow(e.clientX,e.clientY)},{passive:true});
+  addEventListener('touchmove',e=>{if(document.body.classList.contains('lamps')){const t=e.touches[0];moveGlow(t.clientX,t.clientY)}},{passive:true});
+  moveGlow(innerWidth/2,innerHeight/3);
+  function lightPosts(on){postImgs.forEach((im,i)=>{clearTimeout(im._t);if(on){im._t=setTimeout(()=>im.classList.add('lit'),reduceM?0:i%6*220+(i>5?110:0))}else im.classList.remove('lit')})}
+  const hls=$$('.hl');let found=new Set();
+  try{(JSON.parse(store.get(K+'lamps')||'[]')).forEach(i=>found.add(i))}catch(e){}
+  const renderHud=()=>{hls.forEach((h,i)=>h.classList.toggle('lit',found.has(i)));$$('#hudDots i').forEach((d,i)=>d.classList.toggle('on',i<found.size));
+    $('#hudTxt').textContent=found.size>=hls.length?'Semua lampu nyala ✦':`Lampu nyala ${found.size}/${hls.length}`};
+  hls.forEach((h,i)=>h.addEventListener('click',()=>{if(found.has(i))return;found.add(i);store.set(K+'lamps',JSON.stringify([...found]));renderHud();burst(h,12);buzz();
+    if(found.size>=hls.length){setTimeout(()=>{$('#reward').classList.add('show');$('#rwClose').focus()},450)}else toast(`Satu lampu nyala! Tinggal ${hls.length-found.size} lagi`)}));
+  $('#rwClose').addEventListener('click',()=>$('#reward').classList.remove('show'));
+  $('#reward').addEventListener('click',e=>{if(e.target.id==='reward')$('#reward').classList.remove('show')});
+  addEventListener('keydown',e=>{if(e.key==='Escape')$('#reward').classList.remove('show')});
+  renderHud();
+  lb.addEventListener('click',()=>{const on=document.body.classList.contains('lamps');lightPosts(on);if(on&&found.size<hls.length)setTimeout(()=>toast('Ada 5 lampu ngumpet di brief ini. Cari ya!'),1900)});
+
+  let fox=0;const FX=['Tap rubahnya 3 kali. Kayak followermu nanti: datang sekali, balik lagi, terus jadi langganan.','Kunjungan pertama: penasaran.','Kunjungan kedua: mulai suka.','Kunjungan ketiga: udah langganan ✦'];
+  $('#foxBtn').addEventListener('click',e=>{if(fox>=3){burst(e.currentTarget,6);return}fox++;$('#foxTxt').textContent=FX[fox];$('#foxHearts').textContent='♥'.repeat(fox)+'♡'.repeat(3-fox);
+    $('#foxBtn img').style.transform=`scale(${1+fox*.12}) rotate(${fox===3?-6:0}deg)`;burst(e.currentTarget,fox===3?16:5);buzz();if(fox===3)toast('Rubahnya udah jinak ✦')});
+
+  const hp=$('.hero .prince');hp.addEventListener('click',()=>{burst(hp,14);buzz();hp.classList.toggle('spin',false);void hp.offsetWidth;hp.classList.toggle('spin',true);toast('Siap syuting? ✦')});
+
+  $$('.swipe').forEach(c=>{const kids=[...c.children];const dots=document.createElement('div');dots.className='dots';dots.setAttribute('aria-hidden','true');
+    dots.innerHTML=kids.map(()=>'<i></i>').join('');c.after(dots);
+    const hint=document.createElement('p');hint.className='hint';hint.textContent='geser kiri-kanan →';c.before(hint);
+    const upd=()=>{const cx=c.scrollLeft+c.clientWidth/2;let best=0,bd=1e9;kids.forEach((k,i)=>{const d=Math.abs(k.offsetLeft-c.offsetLeft+k.offsetWidth/2-cx);if(d<bd){bd=d;best=i}});
+      [...dots.children].forEach((d,i)=>d.classList.toggle('on',i===best))};
+    c.addEventListener('scroll',()=>{cancelAnimationFrame(c._r);c._r=requestAnimationFrame(upd)},{passive:true});upd()});
+
+  const links=$$('.nav a, .tabbar a');const secs=links.map(a=>$(a.getAttribute('href')));
+  const prog=$('#prog');const onScroll=()=>{const h=document.documentElement;const k=Math.min(1,h.scrollTop/(h.scrollHeight-h.clientHeight||1));prog.style.setProperty('--k',k);
+    let cur=null;secs.forEach(sc=>{if(sc&&sc.getBoundingClientRect().top<innerHeight*.45)cur=sc.id});links.forEach(l=>l.classList.toggle('on',l.getAttribute('href')==='#'+cur))};
+  addEventListener('scroll',onScroll,{passive:true});onScroll();
+
+  if(!reduceM&&'IntersectionObserver' in window){
+    const vh=innerHeight;
+    $$('.rv').forEach(el=>{if(el.getBoundingClientRect().top>vh)el.classList.add('pre')});
+    const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.remove('pre');io.unobserve(e.target)}}),{threshold:.15});
+    $$('.rv.pre').forEach(el=>io.observe(el));
+  }
+})();
+</script>

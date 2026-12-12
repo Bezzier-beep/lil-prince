@@ -92,7 +92,12 @@ function setupSheet() {
     ['', ''],
     ['Kontak yang setuju dihubungi', `=COUNTIF(${R}!${col('izin')}2:${col('izin')},"Ya")`],
   ];
-  sum.getRange(1, 1, rows.length, 2).setValues(rows);
+  // Label pakai setValues, rumus pakai setFormula (selalu sintaks Inggris, aman untuk locale Indonesia)
+  sum.getRange(1, 1, rows.length, 1).setValues(rows.map(r => [r[0]]));
+  rows.forEach((r, i) => {
+    const cell = sum.getRange(i + 1, 2);
+    if (String(r[1]).startsWith('=')) cell.setFormula(r[1]); else cell.setValue(r[1]);
+  });
   sum.getRange('A1').setFontSize(14).setFontWeight('bold').setFontColor('#1F4A33');
   sum.getRangeList(['A4', 'A14']).setFontWeight('bold').setFontColor('#7B2331');
   sum.setColumnWidth(1, 240);

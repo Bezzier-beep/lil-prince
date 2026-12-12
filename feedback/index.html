@@ -1,0 +1,291 @@
+<!doctype html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Cerita dari B-612 · Lil Prince Burger Bar</title>
+<meta name="description" content="Kasih tahu kami gimana burger dan kunjunganmu di Lil Prince Burger Bar. Cuma 1 menit.">
+<meta name="theme-color" content="#1F4A33">
+<link rel="icon" href="../img/badge.webp">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Grandstander:wght@600;700;800&family=Gochi+Hand&family=Nunito:wght@400;600;700;800&display=swap">
+<style>
+:root{--bg:#FBF4E3;--paper:#FFFDF6;--paper-2:#F1E4C2;--line:#D8CBA8;--ink:#2A2118;--soft:#5A4A38;--green:#1F4A33;--green-2:#2C6247;--gold:#E9B428;--rose:#7B2331}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html{overflow-x:clip}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:Nunito,system-ui,sans-serif;line-height:1.45;padding-bottom:env(safe-area-inset-bottom)}
+.wrap{max-width:560px;margin:0 auto;padding:0 16px 40px}
+.bar{position:sticky;top:0;z-index:5;background:var(--bg);padding:10px 0 8px}
+.bar .track{height:8px;border-radius:9px;background:var(--paper-2);overflow:hidden}
+.bar .fill{height:100%;width:0;background:linear-gradient(90deg,var(--green),var(--gold));border-radius:9px;transition:width .4s cubic-bezier(.3,1.4,.5,1)}
+header{text-align:center;padding:14px 0 8px;position:relative}
+header .badge{width:84px;height:auto}
+h1{font-family:Grandstander,cursive;font-weight:800;color:var(--green);font-size:clamp(1.9rem,8vw,2.5rem);line-height:1.05;margin:6px 0 4px}
+.hand{font-family:"Gochi Hand",cursive;color:var(--rose);font-size:1.3rem;margin:0}
+.lead{color:var(--soft);margin:8px auto 0;max-width:30em}
+.float{position:absolute;pointer-events:none;animation:fl 5s ease-in-out infinite}
+.f1{width:26px;left:6%;top:30px}.f2{width:18px;right:10%;top:70px;animation-delay:-2s}
+@keyframes fl{50%{transform:translateY(-10px) rotate(8deg)}}
+.card{background:var(--paper);border:1.5px solid var(--line);border-radius:22px;padding:16px 16px 18px;margin:14px 0}
+.card:nth-of-type(even){background:#FFF9EA}
+.eyebrow{font-family:Grandstander,cursive;font-weight:600;font-size:.72rem;letter-spacing:.18em;text-transform:uppercase;color:var(--rose);margin:0 0 2px}
+h2{font-family:Grandstander,cursive;font-weight:800;color:var(--green);font-size:1.3rem;margin:0 0 10px;line-height:1.15}
+.opt{font-family:Nunito;font-weight:600;font-size:.8rem;color:var(--soft)}
+.q{margin:12px 0 0}
+.q>.ql{font-weight:700;display:flex;justify-content:space-between;align-items:baseline;gap:8px}
+.q>.ql em{font-style:normal;font-family:"Gochi Hand",cursive;color:var(--rose);font-size:1.1rem;min-height:1.2em}
+.faces{display:grid;grid-template-columns:repeat(5,1fr);gap:6px;margin-top:6px}
+.faces input,.chips input,.nps input{position:absolute;opacity:0;pointer-events:none}
+.faces label{display:grid;place-items:center;height:52px;border-radius:16px;background:var(--paper-2);font-size:1.75rem;cursor:pointer;filter:grayscale(.85);opacity:.7;transition:transform .25s cubic-bezier(.3,1.8,.5,1),filter .2s,opacity .2s,background .2s}
+.faces input:checked+label{filter:none;opacity:1;background:var(--gold);transform:scale(1.12) rotate(-4deg);box-shadow:0 6px 14px #e9b42866}
+.faces input:focus-visible+label,.chips input:focus-visible+label,.nps input:focus-visible+label{outline:3px solid var(--green);outline-offset:2px}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin-top:6px}
+.chips label{padding:9px 14px;border-radius:999px;border:1.5px solid var(--line);background:var(--paper);font-weight:700;font-size:.92rem;cursor:pointer;transition:all .2s;user-select:none}
+.chips input:checked+label{background:var(--green);border-color:var(--green);color:#FFF8E6}
+.nps{display:grid;grid-template-columns:repeat(11,1fr);gap:4px;margin-top:8px}
+.nps label{display:grid;place-items:center;height:44px;border-radius:12px;background:var(--paper-2);font-family:Grandstander,cursive;font-weight:700;cursor:pointer;transition:all .2s}
+.nps input:checked+label{background:var(--green);color:var(--gold);transform:scale(1.12)}
+.nps-ends{display:flex;justify-content:space-between;font-size:.78rem;color:var(--soft);margin-top:4px}
+textarea,input[type=text],input[type=tel]{width:100%;font:inherit;font-size:16px;color:var(--ink);background:#fff;border:1.5px solid var(--line);border-radius:14px;padding:11px 12px;margin-top:6px}
+textarea{min-height:84px;resize:vertical}
+textarea:focus,input:focus{outline:none;border-color:var(--green);box-shadow:0 0 0 3px #1f4a3322}
+.row2{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.consent{display:flex;gap:10px;align-items:flex-start;margin-top:12px;font-size:.9rem;color:var(--soft);cursor:pointer}
+.consent input{width:22px;height:22px;accent-color:var(--green);flex:none;margin:1px 0 0}
+.small{font-size:.8rem;color:var(--soft);margin:8px 0 0}
+.hp{position:absolute;left:-5000px;width:1px;height:1px;overflow:hidden}
+.send{display:block;width:100%;margin:18px 0 6px;padding:16px;border:0;border-radius:999px;background:var(--green);color:#FFF8E6;font-family:Grandstander,cursive;font-weight:800;font-size:1.2rem;cursor:pointer;box-shadow:0 8px 0 #143223;transition:transform .15s,box-shadow .15s}
+.send:active{transform:translateY(5px);box-shadow:0 3px 0 #143223}
+.send[disabled]{opacity:.6;cursor:wait}
+.err{color:var(--rose);font-weight:700;text-align:center;min-height:1.4em;margin:4px 0 0}
+.thanks{display:none;text-align:center;padding:30px 4px}
+.thanks.on{display:block;animation:pop .6s cubic-bezier(.3,1.6,.5,1)}
+.thanks img.fox{width:min(240px,70%);height:auto;animation:fl 5s ease-in-out infinite}
+.thanks .note{background:var(--paper);border:1.5px dashed var(--gold);border-radius:20px;padding:16px;margin:18px auto 0;max-width:420px}
+.thanks .note p{font-family:"Gochi Hand",cursive;font-size:1.35rem;color:var(--green);margin:0}
+.thanks .note small{display:block;margin-top:6px;color:var(--soft)}
+.thanks a{color:var(--green);font-weight:800}
+@keyframes pop{from{transform:scale(.85);opacity:0}}
+.spark{position:fixed;width:16px;pointer-events:none;z-index:9;animation:sp .8s ease-out forwards}
+@keyframes sp{to{transform:translate(var(--dx),var(--dy)) scale(.2) rotate(140deg);opacity:0}}
+footer{text-align:center;font-size:.8rem;color:var(--soft);padding:10px 0 0}
+@media (max-width:380px){.nps{grid-template-columns:repeat(6,1fr)}.faces label{height:48px;font-size:1.55rem}}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div class="bar" aria-hidden="true"><div class="track"><div class="fill" id="fill"></div></div></div>
+
+  <form id="fb" novalidate>
+    <header>
+      <img class="float f1" src="../img/star.webp" alt="">
+      <img class="float f2" src="../img/star.webp" alt="">
+      <img class="badge" src="../img/badge.webp" alt="Lil Prince Burger Bar">
+      <h1>Gimana kunjunganmu hari ini?</h1>
+      <p class="hand">Ceritakan ke kami, cuma 1 menit ✨</p>
+      <p class="lead">Tinggal tap-tap aja. Jawabanmu langsung dibaca tim kami buat bikin Lil Prince makin enak.</p>
+    </header>
+
+    <section class="card">
+      <p class="eyebrow">Planet 01 · Burgermu</p>
+      <h2>Tadi pesan apa? <span class="opt">(boleh pilih lebih dari satu)</span></h2>
+      <div class="chips" data-name="menu">
+        <input type="checkbox" id="m1" name="menu" value="B-612 Classic"><label for="m1">B-612 Classic</label>
+        <input type="checkbox" id="m2" name="menu" value="The Fox's Crunch"><label for="m2">The Fox's Crunch</label>
+        <input type="checkbox" id="m3" name="menu" value="Lamplighter Wings"><label for="m3">Lamplighter Wings</label>
+        <input type="checkbox" id="m4" name="menu" value="Sunset Fries"><label for="m4">Sunset Fries</label>
+        <input type="checkbox" id="m5" name="menu" value="Once Upon a Bite (bundle)"><label for="m5">Once Upon a Bite</label>
+        <input type="checkbox" id="m6" name="menu" value="Minuman / kopi"><label for="m6">Minuman / kopi</label>
+        <input type="checkbox" id="m7" name="menu" value="Lainnya"><label for="m7">Lainnya</label>
+      </div>
+      <div class="q" data-rate="rasa"><div class="ql">Rasa <em></em></div></div>
+      <div class="q" data-rate="porsi"><div class="ql">Porsi <em></em></div></div>
+      <div class="q" data-rate="penyajian"><div class="ql">Penyajian &amp; kesegaran <em></em></div></div>
+    </section>
+
+    <section class="card">
+      <p class="eyebrow">Planet 02 · Pelayanan</p>
+      <h2>Gimana tim kami?</h2>
+      <div class="q" data-rate="keramahan"><div class="ql">Keramahan <em></em></div></div>
+      <div class="q" data-rate="kecepatan"><div class="ql">Kecepatan penyajian <em></em></div></div>
+    </section>
+
+    <section class="card">
+      <p class="eyebrow">Planet 03 · Tempat &amp; suasana</p>
+      <h2>Betah nggak di sini?</h2>
+      <div class="q" data-rate="suasana"><div class="ql">Suasana &amp; vibe Little Prince <em></em></div></div>
+      <div class="q" data-rate="kebersihan"><div class="ql">Kebersihan <em></em></div></div>
+      <div class="q" data-rate="harga"><div class="ql">Harga sepadan dengan yang didapat <em></em></div></div>
+    </section>
+
+    <section class="card">
+      <p class="eyebrow">Planet 04 · Satu pertanyaan penting</p>
+      <h2>Seberapa mungkin kamu ajak teman ke Lil Prince?</h2>
+      <div class="nps" id="nps"></div>
+      <div class="nps-ends"><span>0 · nggak mungkin</span><span>10 · pasti!</span></div>
+    </section>
+
+    <section class="card">
+      <p class="eyebrow">Planet 05 · Sedikit lagi</p>
+      <h2>Tadi sempat lihat buku &amp; merch?</h2>
+      <div class="chips">
+        <input type="radio" id="b1" name="bundling" value="Beli bundling buku"><label for="b1">Beli bundling buku 📖</label>
+        <input type="radio" id="b2" name="bundling" value="Beli merch"><label for="b2">Beli merch 🌹</label>
+        <input type="radio" id="b3" name="bundling" value="Belum, tapi tertarik"><label for="b3">Belum, tapi tertarik</label>
+        <input type="radio" id="b4" name="bundling" value="Belum"><label for="b4">Belum</label>
+      </div>
+      <div class="q"><div class="ql">Tahu Lil Prince dari mana?</div>
+        <div class="chips">
+          <input type="radio" id="s1" name="sumber" value="Instagram Lil Prince"><label for="s1">Instagram</label>
+          <input type="radio" id="s2" name="sumber" value="TikTok"><label for="s2">TikTok</label>
+          <input type="radio" id="s3" name="sumber" value="Influencer / konten kreator"><label for="s3">Influencer</label>
+          <input type="radio" id="s4" name="sumber" value="Shira (toko / kafe / IG)"><label for="s4">Shira</label>
+          <input type="radio" id="s5" name="sumber" value="Teman / keluarga"><label for="s5">Teman / keluarga</label>
+          <input type="radio" id="s6" name="sumber" value="Kebetulan lewat"><label for="s6">Kebetulan lewat</label>
+          <input type="radio" id="s7" name="sumber" value="Lainnya"><label for="s7">Lainnya</label>
+        </div>
+      </div>
+      <div class="q"><div class="ql">Ada yang mau diceritakan? <span class="opt">opsional</span></div>
+        <textarea name="komentar" maxlength="600" placeholder="Yang paling kamu suka, atau satu hal yang perlu kami perbaiki…"></textarea>
+      </div>
+    </section>
+
+    <section class="card">
+      <p class="eyebrow">Opsional · Tame Me Passport</p>
+      <h2>Mau kami kabari soal Passport &amp; kejutan kecil?</h2>
+      <div class="row2">
+        <input type="text" name="nama" maxlength="60" placeholder="Nama panggilan" autocomplete="given-name">
+        <input type="text" name="kontak" maxlength="60" placeholder="No. WA / @IG" autocomplete="tel">
+      </div>
+      <label class="consent"><input type="checkbox" name="izin" value="Ya"> Boleh, hubungi aku lewat WA/IG untuk info Tame Me Passport dan kabar Lil Prince.</label>
+      <p class="small">Kontakmu hanya dipakai tim Lil Prince Burger Bar dan nggak dibagikan ke pihak lain. Boleh dikosongkan.</p>
+      <div class="hp" aria-hidden="true"><label>Jangan diisi <input type="text" name="website" tabindex="-1" autocomplete="off"></label></div>
+    </section>
+
+    <button class="send" type="submit" id="send">Kirim ke B-612 ✦</button>
+    <p class="err" id="err" role="alert"></p>
+  </form>
+
+  <section class="thanks" id="thanks" aria-live="polite">
+    <img class="fox" src="../img/fox.webp" alt="">
+    <h1>Terima kasih!</h1>
+    <p class="hand">Satu bintang di B-612 baru saja menyala ⭐</p>
+    <div class="note">
+      <p id="quote"></p>
+      <small>Wonder Note untukmu, dari Lil Prince Burger Bar</small>
+    </div>
+    <p class="small" style="margin-top:18px">Mau lihat cerita kami? Cari <b>Lil Prince Burger Bar</b> di Instagram.</p>
+  </section>
+
+  <footer>Lil Prince Burger Bar · Shira Media</footer>
+</div>
+
+<script>
+/* ====== SETTING: tempel URL Web App Google Apps Script di sini ====== */
+const SCRIPT_URL = "";
+/* ==================================================================== */
+
+const LABELS = ["", "Kurang banget", "Kurang", "Biasa", "Enak / oke", "Juara!"];
+const FACES  = ["", "😖", "😕", "😐", "🙂", "😍"];
+const RATES  = ["rasa","porsi","penyajian","keramahan","kecepatan","suasana","kebersihan","harga"];
+const NOTES  = [
+  "Yang terpenting tidak terlihat oleh mata. Tapi burgernya kelihatan, kok.",
+  "Kalau kamu datang jam empat sore, dari jam tiga aku sudah senang.",
+  "Waktu yang kamu habiskan untuk mawarmu, itulah yang membuatnya berharga.",
+  "Semua orang dewasa pernah jadi anak-anak. Sedikit yang ingat. Kamu salah satunya.",
+  "Bintang-bintang itu indah karena ada satu bunga yang tak terlihat."
+];
+
+const form = document.getElementById("fb");
+const params = new URLSearchParams(location.search);
+
+/* build face ratings */
+document.querySelectorAll("[data-rate]").forEach(q => {
+  const name = q.dataset.rate, box = document.createElement("div");
+  box.className = "faces"; box.setAttribute("role","radiogroup"); box.setAttribute("aria-label", q.querySelector(".ql").firstChild.textContent.trim());
+  for (let i = 1; i <= 5; i++) {
+    box.insertAdjacentHTML("beforeend",
+      `<input type="radio" id="${name}${i}" name="${name}" value="${i}"><label for="${name}${i}" title="${LABELS[i]}" aria-label="${i} dari 5, ${LABELS[i]}">${FACES[i]}</label>`);
+  }
+  q.appendChild(box);
+});
+/* build NPS 0-10 */
+const nps = document.getElementById("nps");
+for (let i = 0; i <= 10; i++) nps.insertAdjacentHTML("beforeend", `<input type="radio" id="n${i}" name="nps" value="${i}"><label for="n${i}">${i}</label>`);
+
+/* live label + progress + sparkle */
+const TRACKED = [...RATES, "nps", "menu", "bundling", "sumber"];
+function progress() {
+  const fd = new FormData(form);
+  const done = TRACKED.filter(n => fd.getAll(n).length).length;
+  document.getElementById("fill").style.width = Math.round(done / TRACKED.length * 100) + "%";
+}
+form.addEventListener("change", e => {
+  const t = e.target;
+  if (RATES.includes(t.name)) t.closest(".q").querySelector("em").textContent = LABELS[t.value];
+  if (t.type === "radio" || (t.type === "checkbox" && t.checked)) sparkle(t.nextElementSibling);
+  progress();
+});
+function sparkle(el) {
+  if (!el || matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+  const r = el.getBoundingClientRect();
+  for (let i = 0; i < 5; i++) {
+    const s = document.createElement("img");
+    s.src = "../img/star.webp"; s.className = "spark"; s.alt = "";
+    s.style.left = r.left + r.width / 2 - 8 + "px"; s.style.top = r.top + r.height / 2 - 8 + "px";
+    const a = Math.random() * Math.PI * 2, d = 30 + Math.random() * 30;
+    s.style.setProperty("--dx", Math.cos(a) * d + "px"); s.style.setProperty("--dy", Math.sin(a) * d + "px");
+    document.body.appendChild(s); setTimeout(() => s.remove(), 900);
+  }
+}
+
+/* sending (with offline retry queue) */
+const QKEY = "lp_feedback_queue";
+function queue() { try { return JSON.parse(localStorage.getItem(QKEY)) || []; } catch { return []; } }
+function saveQueue(q) { try { localStorage.setItem(QKEY, JSON.stringify(q)); } catch {} }
+async function post(data) {
+  if (!SCRIPT_URL) { console.warn("SCRIPT_URL belum diisi. Data tidak terkirim:", data); return; }
+  await fetch(SCRIPT_URL, { method: "POST", mode: "no-cors", body: new URLSearchParams(data) });
+}
+async function flush() {
+  const q = queue(); if (!q.length) return;
+  const left = [];
+  for (const d of q) { try { await post(d); } catch { left.push(d); } }
+  saveQueue(left);
+}
+window.addEventListener("online", flush); flush();
+
+form.addEventListener("submit", async e => {
+  e.preventDefault();
+  const err = document.getElementById("err"), fd = new FormData(form);
+  if (fd.get("website")) return; // bot
+  const rated = RATES.filter(n => fd.get(n)).length;
+  if (!rated && !fd.get("nps")) { err.textContent = "Tap minimal satu penilaian dulu, ya 🙏"; form.querySelector(".faces").scrollIntoView({behavior:"smooth",block:"center"}); return; }
+  if (fd.get("izin") && !fd.get("kontak").trim()) { err.textContent = "Isi WA atau IG dulu biar kami bisa kabari kamu."; return; }
+  err.textContent = "";
+  const data = {
+    sumber_qr: params.get("src") || "langsung",
+    meja: params.get("meja") || "",
+    menu: fd.getAll("menu").join(", "),
+    nps: fd.get("nps") || "",
+    bundling: fd.get("bundling") || "",
+    tahu_dari: fd.get("sumber") || "",
+    komentar: (fd.get("komentar") || "").trim(),
+    nama: (fd.get("nama") || "").trim(),
+    kontak: (fd.get("kontak") || "").trim(),
+    izin: fd.get("izin") ? "Ya" : "Tidak",
+    dikirim: new Date().toISOString()
+  };
+  RATES.forEach(n => data[n] = fd.get(n) || "");
+  const btn = document.getElementById("send"); btn.disabled = true; btn.textContent = "Mengirim…";
+  try { await post(data); } catch { saveQueue([...queue(), data]); }
+  document.getElementById("quote").textContent = "“" + NOTES[Math.floor(Math.random() * NOTES.length)] + "”";
+  form.style.display = "none"; document.querySelector(".bar").style.display = "none";
+  document.getElementById("thanks").classList.add("on");
+  scrollTo({top: 0, behavior: "smooth"});
+});
+</script>
+</body>
+</html>

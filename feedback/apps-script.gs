@@ -92,11 +92,15 @@ function setupSheet() {
     ['', ''],
     ['Kontak yang setuju dihubungi', `=COUNTIF(${R}!${col('izin')}2:${col('izin')},"Ya")`],
   ];
-  // Label pakai setValues, rumus pakai setFormula (selalu sintaks Inggris, aman untuk locale Indonesia)
+  // Label pakai setValues, rumus pakai setFormula; kalau #ERROR!, coba lagi dengan pemisah ';'
   sum.getRange(1, 1, rows.length, 1).setValues(rows.map(r => [r[0]]));
   rows.forEach((r, i) => {
     const cell = sum.getRange(i + 1, 2);
-    if (String(r[1]).startsWith('=')) cell.setFormula(r[1]); else cell.setValue(r[1]);
+    if (!String(r[1]).startsWith('=')) return cell.setValue(r[1]);
+    cell.setFormula(r[1]);
+    SpreadsheetApp.flush();
+    // Locale Indonesia (dan sejenisnya) pakai ";" sebagai pemisah argumen
+    if (cell.getDisplayValue() === '#ERROR!') cell.setFormula(r[1].replace(/,/g, ';'));
   });
   sum.getRange('A1').setFontSize(14).setFontWeight('bold').setFontColor('#1F4A33');
   sum.getRangeList(['A4', 'A14']).setFontWeight('bold').setFontColor('#7B2331');

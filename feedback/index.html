@@ -90,15 +90,16 @@ footer{text-align:center;font-size:.8rem;color:var(--soft);padding:10px 0 0}
 
     <section class="card">
       <p class="eyebrow">Planet 01 · Burgermu</p>
-      <h2>Tadi pesan apa? <span class="opt">(boleh pilih lebih dari satu)</span></h2>
+      <h2>Tadi pesan apa?</h2>
+      <!-- Masa trial opening: menu lain disembunyikan (atribut hidden). Hapus "hidden" untuk menampilkan lagi. -->
       <div class="chips" data-name="menu">
-        <input type="checkbox" id="m1" name="menu" value="B-612 Classic"><label for="m1">B-612 Classic</label>
-        <input type="checkbox" id="m2" name="menu" value="The Fox's Crunch"><label for="m2">The Fox's Crunch</label>
-        <input type="checkbox" id="m3" name="menu" value="Lamplighter Wings"><label for="m3">Lamplighter Wings</label>
-        <input type="checkbox" id="m4" name="menu" value="Sunset Fries"><label for="m4">Sunset Fries</label>
-        <input type="checkbox" id="m5" name="menu" value="Once Upon a Bite (bundle)"><label for="m5">Once Upon a Bite</label>
-        <input type="checkbox" id="m6" name="menu" value="Minuman / kopi"><label for="m6">Minuman / kopi</label>
-        <input type="checkbox" id="m7" name="menu" value="Lainnya"><label for="m7">Lainnya</label>
+        <input hidden type="checkbox" id="m1" name="menu" value="B-612 Classic"><label hidden for="m1">B-612 Classic</label>
+        <input type="checkbox" id="m2" name="menu" value="The Fox's Crunch" checked><label for="m2">The Fox's Crunch</label>
+        <input hidden type="checkbox" id="m3" name="menu" value="Lamplighter Wings"><label hidden for="m3">Lamplighter Wings</label>
+        <input hidden type="checkbox" id="m4" name="menu" value="Sunset Fries"><label hidden for="m4">Sunset Fries</label>
+        <input hidden type="checkbox" id="m5" name="menu" value="Once Upon a Bite (bundle)"><label hidden for="m5">Once Upon a Bite</label>
+        <input hidden type="checkbox" id="m6" name="menu" value="Minuman / kopi"><label hidden for="m6">Minuman / kopi</label>
+        <input hidden type="checkbox" id="m7" name="menu" value="Lainnya"><label hidden for="m7">Lainnya</label>
       </div>
       <div class="q" data-rate="rasa"><div class="ql">Rasa <em></em></div></div>
       <div class="q" data-rate="porsi"><div class="ql">Porsi <em></em></div></div>
